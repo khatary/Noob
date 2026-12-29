@@ -1,4 +1,4 @@
-name: Build Derham VPN 100.00 Android APK
+name: Build Darham VPN 100.00 Android APK
 
 on:
   push:
@@ -9,14 +9,14 @@ permissions:
   contents: read
 
 concurrency:
-  group: derham-vpn-android-${{ github.ref }}
+  group: darham-vpn-android-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
-    name: Build Derham VPN debug APK
+    name: Build Darham VPN debug APK
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -49,7 +49,7 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: Derham-VPN-100.00-debug
+          name: Darham-VPN-100.00-debug
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
