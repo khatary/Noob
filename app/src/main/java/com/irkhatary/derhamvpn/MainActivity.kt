@@ -144,7 +144,7 @@ private fun DerhamVpnApp() {
         if (uri != null) {
             runCatching {
                 val raw = context.contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }
-                    ?: error("فایل قابل خواندن نیست")
+                    ?: throw IllegalStateException("فایل قابل خواندن نیست")
                 Config.parse(ByteArrayInputStream(raw.toByteArray()))
                 var displayName = "WireGuard"
                 context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
