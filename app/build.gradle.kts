@@ -29,5 +29,7 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("com.wireguard.android:tunnel:1.0.20260102")
+    // Native multi-protocol core; Android VPN lifecycle integration follows in the engine layer.
+    implementation("com.github.singbox-libbox:libbox-android:1.14.12")
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
