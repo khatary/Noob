@@ -134,7 +134,7 @@ private fun DerhamVpnApp() {
                     )
                 }
                 val parsed = withContext(Dispatchers.IO) { Config.parse(ByteArrayInputStream(raw.toByteArray())) }
-                val tunnel = AppTunnel(item.name.take(15).ifBlank { "DerhamVPN" })
+                val tunnel = AppTunnel(item.name.take(15).ifBlank { "DarhamVPN" })
                 withContext(Dispatchers.IO) { backend.setState(tunnel, Tunnel.State.UP, parsed) }
                 activeTunnel = tunnel
                 isConnected = true
@@ -219,7 +219,7 @@ private fun DerhamVpnApp() {
                 Spacer(Modifier.height(24.dp))
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column {
-                        Text("DERHAM", color = MainText, fontSize = 25.sp, fontWeight = FontWeight.Black, letterSpacing = 2.sp)
+                        Text("DARHAM", color = MainText, fontSize = 25.sp, fontWeight = FontWeight.Black, letterSpacing = 2.sp)
                         Text("MULTI-PROTOCOL VPN", color = Cyan, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 3.sp)
                     }
                     Spacer(Modifier.weight(1f))
