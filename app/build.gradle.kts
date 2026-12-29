@@ -4,22 +4,20 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 android {
-    namespace = "com.irkhatary.noob"
+    namespace = "com.irkhatary.derhamvpn"
     compileSdk = 35
     defaultConfig {
-        applicationId = "com.irkhatary.noob"
-        minSdk = 23
+        applicationId = "com.irkhatary.derhamvpn"
+        minSdk = 24
         targetSdk = 35
         versionCode = 1
-        versionName = "1.0"
+        versionName = "1.0.0"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = "17"
-    }
+    kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
 }
 dependencies {
@@ -30,5 +28,6 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.core:core-ktx:1.15.0")
+    implementation("com.wireguard.android:tunnel:1.0.20260102")
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
