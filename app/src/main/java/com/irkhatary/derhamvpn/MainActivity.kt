@@ -133,7 +133,7 @@ private fun DerhamVpnApp() {
     }
 
     val vpnPermission = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == RESULT_OK) startConnection()
+        if (result.resultCode == android.app.Activity.RESULT_OK) startConnection()
         else {
             connecting = false
             status = "مجوز VPN داده نشد"
