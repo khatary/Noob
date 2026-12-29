@@ -5,8 +5,8 @@
     <application
         android:allowBackup="false"
         android:label="درهم VPN"
-        android:icon="@drawable/irkhatary_dns_icon"
-        android:roundIcon="@drawable/irkhatary_dns_icon"
+        android:icon="@drawable/darham_vpn_icon"
+        android:roundIcon="@drawable/darham_vpn_icon"
         android:theme="@android:style/Theme.Material.NoActionBar"
         android:supportsRtl="true">
         <activity
