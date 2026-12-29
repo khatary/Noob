@@ -1,14 +1,19 @@
 # درهم VPN
 
-Android WireGuard client prototype using the official WireGuard tunnel engine.
+Android VPN client prototype with multi-format configuration import.
 
-## Features
-- Real WireGuard tunnel via the official `com.wireguard.android:tunnel` library.
-- Import standard WireGuard `.conf` files.
-- Paste and validate full WireGuard configuration text.
-- Store configurations in app-private internal storage.
-- Connect/disconnect through Android's VPN permission flow.
-- Debug APK built by GitHub Actions.
+## Configuration import
+The app recognizes and can save:
+- WireGuard configuration files.
+- Shadowsocks links (`ss://`).
+- VLESS (`vless://`) and VMess (`vmess://`) links.
+- Trojan (`trojan://`) links.
+- Hysteria2 (`hysteria2://`, `hy2://`) and TUIC (`tuic://`) links.
+- SOCKS links, HTTP proxy links, V2Ray JSON, sing-box JSON, and Base64 subscription payloads.
+
+## Connection engine status
+- WireGuard: implemented with the official WireGuard tunnel library.
+- Other detected formats: import and local storage are implemented; their native connection engines are not yet integrated. Selecting one will show an explicit unsupported-engine message rather than pretending to connect.
 
 ## Build
 `gradle assembleDebug`
