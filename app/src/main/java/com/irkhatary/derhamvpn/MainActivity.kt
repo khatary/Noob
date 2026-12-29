@@ -127,6 +127,12 @@ private fun DerhamVpnApp() {
         scope.launch {
             try {
                 val raw = withContext(Dispatchers.IO) { item.file.readText() }
+                val detected = withContext(Dispatchers.IO) { ConfigParser.parse(raw) }
+                if (detected.protocol != ConfigProtocol.WIREGUARD) {
+                    throw IllegalStateException(
+                        "${detected.protocol.title} ذخیره شده است، اما موتور اتصال این پروتکل هنوز به برنامه اضافه نشده است."
+                    )
+                }
                 val parsed = withContext(Dispatchers.IO) { Config.parse(ByteArrayInputStream(raw.toByteArray())) }
                 val tunnel = AppTunnel(item.name.take(15).ifBlank { "DerhamVPN" })
                 withContext(Dispatchers.IO) { backend.setState(tunnel, Tunnel.State.UP, parsed) }
@@ -158,8 +164,8 @@ private fun DerhamVpnApp() {
             runCatching {
                 val raw = context.contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }
                     ?: throw IllegalStateException("فایل قابل خواندن نیست")
-                Config.parse(ByteArrayInputStream(raw.toByteArray()))
-                var displayName = "WireGuard"
+                val detected = ConfigParser.parse(raw)
+                var displayName = detected.protocol.title
                 context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
                     val index = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
                     if (index >= 0 && cursor.moveToFirst()) displayName = cursor.getString(index) ?: displayName
@@ -197,7 +203,7 @@ private fun DerhamVpnApp() {
             return
         }
         if (selected == null) {
-            error = "ابتدا یک کانفیگ WireGuard وارد یا انتخاب کن."
+            error = "ابتدا یک کانفیگ وارد یا انتخاب کن."
             return
         }
         val intent = VpnService.prepare(context)
@@ -321,23 +327,26 @@ private fun DerhamVpnApp() {
         AlertDialog(
             onDismissRequest = { showPaste = false },
             containerColor = Panel,
-            title = { Text("Paste کانفیگ WireGuard", color = MainText) },
+            title = { Text("وارد کردن کانفیگ", color = MainText) },
             text = {
                 Column {
                     OutlinedTextField(
                         value = pasteText, onValueChange = { pasteText = it },
                         modifier = Modifier.fillMaxWidth().height(220.dp),
-                        placeholder = { Text("[Interface] ... [Peer]") },
+                        placeholder = { Text("لینک یا متن کانفیگ را وارد کن...") },
                         textStyle = LocalTextStyle.current.copy(fontSize = 11.sp, color = MainText)
                     )
-                    Text("متن کامل کانفیگ شامل بخش‌های [Interface] و [Peer] باشد.", color = Soft, fontSize = 10.sp)
+                    Text("WireGuard، VLESS، VMess، Trojan، Shadowsocks، Hysteria2، TUIC، SOCKS و JSON شناسایی می‌شوند.", color = Soft, fontSize = 10.sp)
                 }
             },
             confirmButton = {
                 TextButton(onClick = {
-                    runCatching { Config.parse(ByteArrayInputStream(pasteText.toByteArray())) }
-                        .onSuccess { saveConfig("WireGuard ${saved.size + 1}", pasteText); showPaste = false }
-                        .onFailure { error = "کانفیگ معتبر نیست: ${it.message}" }
+                    runCatching { ConfigParser.parse(pasteText) }
+                        .onSuccess { detected ->
+                            saveConfig("${detected.protocol.title} ${saved.size + 1}", pasteText)
+                            showPaste = false
+                        }
+                        .onFailure { error = "فرمت کانفیگ شناسایی نشد: ${it.message}" }
                 }) { Text("ذخیره کانفیگ", color = Cyan) }
             },
             dismissButton = { TextButton(onClick = { showPaste = false }) { Text("انصراف", color = Soft) } }
