@@ -11,6 +11,7 @@ enum class ConfigProtocol(val title: String) {
     TROJAN("Trojan"),
     HYSTERIA2("Hysteria2"),
     TUIC("TUIC"),
+    OPENVPN("OpenVPN"),
     SOCKS("SOCKS"),
     HTTP("HTTP Proxy"),
     SING_BOX_JSON("Sing-box JSON"),
@@ -27,6 +28,9 @@ object ConfigParser {
         if (raw.contains("[Interface]", ignoreCase = true) &&
             raw.contains("[Peer]", ignoreCase = true)
         ) return DetectedConfig(ConfigProtocol.WIREGUARD, raw)
+        if (raw.lineSequence().any { it.trim().equals("client", true) } &&
+            raw.lineSequence().any { it.trim().startsWith("remote ", true) }
+        ) return DetectedConfig(ConfigProtocol.OPENVPN, raw)
 
         val lines = raw.lines().map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }
         val first = lines.firstOrNull() ?: raw
@@ -39,8 +43,10 @@ object ConfigParser {
             first.startsWith("hysteria2://", true) || first.startsWith("hy2://", true) -> ConfigProtocol.HYSTERIA2
             first.startsWith("tuic://", true) -> ConfigProtocol.TUIC
             first.startsWith("socks://", true) || first.startsWith("socks5://", true) -> ConfigProtocol.SOCKS
-            first.startsWith("http://", true) || first.startsWith("https://", true) ->
-                if (lines.size == 1) ConfigProtocol.SUBSCRIPTION else ConfigProtocol.HTTP
+            first.startsWith("https://", true) -> ConfigProtocol.SUBSCRIPTION
+            first.startsWith("http://", true) ->
+                if (first.substringAfter("://").substringBefore('/').contains("@")) ConfigProtocol.HTTP
+                else ConfigProtocol.SUBSCRIPTION
             first.startsWith("{") -> detectJson(raw)
             else -> detectBase64Subscription(raw)
         }
