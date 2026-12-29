@@ -10,8 +10,8 @@ android {
         applicationId = "com.irkhatary.derhamvpn"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 10000
+        versionName = "100.00"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
