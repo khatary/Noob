@@ -220,14 +220,14 @@ private fun DerhamVpnApp() {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column {
                         Text("DERHAM", color = MainText, fontSize = 25.sp, fontWeight = FontWeight.Black, letterSpacing = 2.sp)
-                        Text("WIREGUARD VPN", color = Cyan, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 3.sp)
+                        Text("MULTI-PROTOCOL VPN", color = Cyan, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 3.sp)
                     }
                     Spacer(Modifier.weight(1f))
                     Surface(color = Panel2, shape = RoundedCornerShape(30.dp), border = BorderStroke(1.dp, Color(0x334BD9E7))) {
                         Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Default.Security, null, tint = Cyan, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("محافظت WireGuard", color = Soft, fontSize = 10.sp)
+                            Text("پشتیبانی چندفرمتی", color = Soft, fontSize = 10.sp)
                         }
                     }
                 }
@@ -316,7 +316,7 @@ private fun DerhamVpnApp() {
                     }
                 }
                 Spacer(Modifier.height(18.dp))
-                Text("اتصال واقعی از طریق موتور رسمی WireGuard", color = Soft, fontSize = 10.sp, textAlign = TextAlign.Center)
+                Text("اتصال فعال فعلی: WireGuard؛ سایر فرمت‌ها فعلاً قابل ذخیره و شناسایی هستند.", color = Soft, fontSize = 10.sp, textAlign = TextAlign.Center)
                 Text("کلید خصوصی کانفیگ فقط در حافظه داخلی برنامه نگهداری می‌شود.", color = Soft.copy(alpha = 0.75f), fontSize = 10.sp, textAlign = TextAlign.Center)
                 Spacer(Modifier.height(28.dp))
             }
