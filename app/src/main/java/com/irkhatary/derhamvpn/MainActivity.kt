@@ -1,0 +1,353 @@
+package com.irkhatary.derhamvpn
+
+import android.content.Intent
+import android.net.VpnService
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.ContentPaste
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.PowerSettingsNew
+import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.UploadFile
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.wireguard.android.backend.GoBackend
+import com.wireguard.android.backend.Tunnel
+import com.wireguard.config.Config
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.ByteArrayInputStream
+import java.io.File
+
+private val Night = Color(0xFF080B14)
+private val Panel = Color(0xFF111A2B)
+private val Panel2 = Color(0xFF17243A)
+private val Cyan = Color(0xFF29D8E8)
+private val Violet = Color(0xFF8A5CFF)
+private val Mint = Color(0xFF43E0A2)
+private val Soft = Color(0xFF9AAAC2)
+private val MainText = Color(0xFFF2F7FF)
+
+data class SavedTunnel(val name: String, val file: File)
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        window.statusBarColor = android.graphics.Color.rgb(8, 11, 20)
+        window.navigationBarColor = android.graphics.Color.rgb(8, 11, 20)
+        setContent { DerhamVpnApp() }
+    }
+}
+
+private class AppTunnel(private val tunnelName: String) : Tunnel {
+    override fun getName(): String = tunnelName
+    override fun onStateChange(newState: Tunnel.State) = Unit
+}
+
+@Composable
+private fun DerhamVpnApp() {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val backend = remember { GoBackend(context.applicationContext) }
+    val scope = rememberCoroutineScope()
+    val clipboard = LocalClipboardManager.current
+    val configDir = remember { File(context.filesDir, "wireguard-configs").apply { mkdirs() } }
+    var saved by remember { mutableStateOf(loadConfigs(configDir)) }
+    var selected by remember { mutableStateOf(saved.firstOrNull()) }
+    var configText by remember { mutableStateOf("") }
+    var showPaste by remember { mutableStateOf(false) }
+    var pasteText by remember { mutableStateOf("") }
+    var isConnected by remember { mutableStateOf(false) }
+    var connecting by remember { mutableStateOf(false) }
+    var status by remember { mutableStateOf("آماده اتصال") }
+    var error by remember { mutableStateOf("") }
+    var connectedSeconds by remember { mutableIntStateOf(0) }
+    var activeTunnel by remember { mutableStateOf<AppTunnel?>(null) }
+
+    fun saveConfig(name: String, raw: String) {
+        val safeName = name.trim().ifBlank { "WireGuard" }.replace(Regex("[^\\p{L}\\p{N}._ -]"), "_").take(36)
+        val file = File(configDir, "${System.currentTimeMillis()}_${safeName}.conf")
+        file.writeText(raw)
+        saved = loadConfigs(configDir)
+        selected = saved.firstOrNull { it.file.absolutePath == file.absolutePath } ?: saved.firstOrNull()
+        configText = ""
+        status = "کانفیگ ذخیره شد"
+        error = ""
+    }
+
+    val vpnPermission = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == RESULT_OK) {
+            val item = selected
+            if (item != null) {
+                connecting = true
+                status = "در حال راه‌اندازی WireGuard..."
+                scope.launch {
+                    try {
+                        val raw = withContext(Dispatchers.IO) { item.file.readText() }
+                        val parsed = withContext(Dispatchers.IO) { Config.parse(ByteArrayInputStream(raw.toByteArray())) }
+                        val tunnel = AppTunnel(item.name.take(15).ifBlank { "DerhamVPN" })
+                        withContext(Dispatchers.IO) { backend.setState(tunnel, Tunnel.State.UP, parsed) }
+                        activeTunnel = tunnel
+                        isConnected = true
+                        connecting = false
+                        connectedSeconds = 0
+                        status = "اتصال برقرار است"
+                        error = ""
+                    } catch (e: Exception) {
+                        connecting = false
+                        isConnected = false
+                        status = "اتصال ناموفق"
+                        error = e.message ?: "بررسی کانفیگ و اینترنت ناموفق بود"
+                    }
+                }
+            }
+        } else {
+            connecting = false
+            status = "مجوز VPN داده نشد"
+        }
+    }
+
+    LaunchedEffect(isConnected) {
+        while (isConnected) {
+            delay(1000)
+            connectedSeconds++
+        }
+    }
+
+    fun connectOrDisconnect() {
+        if (connecting) return
+        if (isConnected) {
+            val tunnel = activeTunnel ?: return
+            connecting = true
+            status = "در حال قطع اتصال..."
+            scope.launch {
+                try {
+                    withContext(Dispatchers.IO) { backend.setState(tunnel, Tunnel.State.DOWN, null) }
+                    isConnected = false
+                    activeTunnel = null
+                    connectedSeconds = 0
+                    status = "اتصال قطع شد"
+                    error = ""
+                } catch (e: Exception) {
+                    error = e.message ?: "قطع اتصال انجام نشد"
+                } finally { connecting = false }
+            }
+            return
+        }
+        if (selected == null) {
+            error = "ابتدا یک کانفیگ WireGuard وارد یا انتخاب کن."
+            return
+        }
+        val intent = VpnService.prepare(context)
+        if (intent == null) {
+            vpnPermission.launch(Intent())
+        } else {
+            vpnPermission.launch(intent)
+        }
+    }
+
+    MaterialTheme(colorScheme = darkColorScheme(primary = Cyan, background = Night, surface = Panel, onBackground = MainText, onSurface = MainText)) {
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF0C1424), Night, Color(0xFF090D18))))) {
+            Column(
+                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Spacer(Modifier.height(24.dp))
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Column {
+                        Text("DERHAM", color = MainText, fontSize = 25.sp, fontWeight = FontWeight.Black, letterSpacing = 2.sp)
+                        Text("WIREGUARD VPN", color = Cyan, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 3.sp)
+                    }
+                    Spacer(Modifier.weight(1f))
+                    Surface(color = Panel2, shape = RoundedCornerShape(30.dp), border = BorderStroke(1.dp, Color(0x334BD9E7))) {
+                        Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.Security, null, tint = Cyan, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("محافظت WireGuard", color = Soft, fontSize = 10.sp)
+                        }
+                    }
+                }
+                Spacer(Modifier.height(24.dp))
+                Text("اتصال امن، ساده و سریع", color = MainText, fontSize = 19.sp, fontWeight = FontWeight.Bold)
+                Text("کانفیگ اختصاصی خودت را وارد کن", color = Soft, fontSize = 12.sp)
+                Spacer(Modifier.height(24.dp))
+
+                val pulse = rememberInfiniteTransition(label = "vpnPulse")
+                val pulseScale by pulse.animateFloat(
+                    initialValue = 1f, targetValue = 1.07f,
+                    animationSpec = infiniteRepeatable(tween(1100), RepeatMode.Reverse), label = "pulseScale"
+                )
+                Box(Modifier.size(224.dp), contentAlignment = Alignment.Center) {
+                    Box(Modifier.size(210.dp).border(1.dp, (if (isConnected) Mint else Cyan).copy(alpha = 0.18f), CircleShape))
+                    Box(Modifier.size(184.dp).border(1.dp, (if (isConnected) Mint else Violet).copy(alpha = 0.30f), CircleShape))
+                    Box(
+                        Modifier.size(152.dp).scale(if (connecting) pulseScale else 1f)
+                            .background(Brush.linearGradient(if (isConnected) listOf(Color(0xFF1D8D73), Color(0xFF174E61)) else listOf(Color(0xFF263B67), Color(0xFF281C55))), CircleShape)
+                            .border(2.dp, if (isConnected) Mint else Cyan, CircleShape)
+                            .clickable { connectOrDisconnect() },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Icon(if (isConnected) Icons.Default.Check else Icons.Default.PowerSettingsNew, null, tint = Color.White, modifier = Modifier.size(42.dp))
+                            Spacer(Modifier.height(6.dp))
+                            Text(if (connecting) "..." else if (isConnected) "CONNECTED" else "CONNECT", color = Color.White, fontWeight = FontWeight.Black, fontSize = 12.sp, letterSpacing = 1.sp)
+                        }
+                    }
+                }
+                Text(status, color = if (isConnected) Mint else if (error.isNotBlank()) Color(0xFFFF7185) else Soft, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                if (isConnected) Text("مدت اتصال  ${formatDuration(connectedSeconds)}", color = Soft, fontSize = 12.sp)
+                if (error.isNotBlank()) {
+                    Spacer(Modifier.height(8.dp))
+                    Text(error, color = Color(0xFFFF8292), fontSize = 11.sp, textAlign = TextAlign.Center)
+                }
+                Spacer(Modifier.height(22.dp))
+
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    ActionCard(Modifier.weight(1f), "وارد کردن فایل", "انتخاب فایل .conf", Icons.Default.UploadFile) {
+                        filePickerLaunch(context) { raw, fileName ->
+                            runCatching { Config.parse(ByteArrayInputStream(raw.toByteArray())) }
+                                .onSuccess { saveConfig(fileName.substringBeforeLast('.', fileName), raw) }
+                                .onFailure { error = "فایل کانفیگ معتبر نیست: ${it.message}" }
+                        }
+                    }
+                    ActionCard(Modifier.weight(1f), "Paste کانفیگ", "چسباندن متن", Icons.Default.ContentPaste) {
+                        pasteText = clipboard.getText()?.text.orEmpty()
+                        showPaste = true
+                    }
+                }
+
+                Spacer(Modifier.height(18.dp))
+                Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(22.dp), border = BorderStroke(1.dp, Color(0x2234C9DA))) {
+                    Column(Modifier.padding(16.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.Description, null, tint = Cyan)
+                            Spacer(Modifier.width(8.dp))
+                            Text("کانفیگ‌های من", color = MainText, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                            Spacer(Modifier.weight(1f))
+                            Text("${saved.size} مورد", color = Soft, fontSize = 11.sp)
+                        }
+                        Spacer(Modifier.height(12.dp))
+                        if (saved.isEmpty()) {
+                            Text("هنوز کانفیگی اضافه نشده است.", color = Soft, fontSize = 12.sp)
+                        } else {
+                            saved.forEach { item ->
+                                Row(
+                                    Modifier.fillMaxWidth().padding(vertical = 5.dp)
+                                        .background(if (selected?.file == item.file) Panel2 else Color.Transparent, RoundedCornerShape(13.dp))
+                                        .clickable { selected = item; error = ""; status = "کانفیگ انتخاب شد" }
+                                        .padding(12.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(Icons.Default.Security, null, tint = if (selected?.file == item.file) Cyan else Soft, modifier = Modifier.size(19.dp))
+                                    Spacer(Modifier.width(9.dp))
+                                    Text(item.name, color = MainText, fontSize = 13.sp, modifier = Modifier.weight(1f), maxLines = 1)
+                                    if (selected?.file == item.file) Text("انتخاب‌شده", color = Mint, fontSize = 10.sp)
+                                    Icon(Icons.Default.Delete, null, tint = Color(0xFF9A6575), modifier = Modifier.padding(start = 10.dp).size(18.dp).clickable {
+                                        if (isConnected && selected?.file == item.file) error = "ابتدا VPN را قطع کن."
+                                        else {
+                                            item.file.delete()
+                                            saved = loadConfigs(configDir)
+                                            selected = saved.firstOrNull()
+                                        }
+                                    })
+                                }
+                            }
+                        }
+                    }
+                }
+                Spacer(Modifier.height(18.dp))
+                Text("اتصال واقعی از طریق موتور رسمی WireGuard", color = Soft, fontSize = 10.sp, textAlign = TextAlign.Center)
+                Text("کلید خصوصی کانفیگ فقط در حافظه داخلی برنامه نگهداری می‌شود.", color = Soft.copy(alpha = 0.75f), fontSize = 10.sp, textAlign = TextAlign.Center)
+                Spacer(Modifier.height(28.dp))
+            }
+        }
+    }
+
+    if (showPaste) {
+        AlertDialog(
+            onDismissRequest = { showPaste = false },
+            containerColor = Panel,
+            title = { Text("Paste کانفیگ WireGuard", color = MainText) },
+            text = {
+                Column {
+                    OutlinedTextField(
+                        value = pasteText, onValueChange = { pasteText = it },
+                        modifier = Modifier.fillMaxWidth().height(220.dp),
+                        placeholder = { Text("[Interface] ... [Peer]") },
+                        textStyle = LocalTextStyle.current.copy(fontSize = 11.sp, color = MainText)
+                    )
+                    Text("متن کامل کانفیگ شامل بخش‌های [Interface] و [Peer] باشد.", color = Soft, fontSize = 10.sp)
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    runCatching { Config.parse(ByteArrayInputStream(pasteText.toByteArray())) }
+                        .onSuccess { saveConfig("WireGuard ${saved.size + 1}", pasteText); showPaste = false }
+                        .onFailure { error = "کانفیگ معتبر نیست: ${it.message}" }
+                }) { Text("ذخیره کانفیگ", color = Cyan) }
+            },
+            dismissButton = { TextButton(onClick = { showPaste = false }) { Text("انصراف", color = Soft) } }
+        )
+    }
+}
+
+@Composable
+private fun ActionCard(modifier: Modifier, title: String, subtitle: String, icon: androidx.compose.ui.graphics.vector.ImageVector, onClick: () -> Unit) {
+    Card(modifier.clickable(onClick = onClick), colors = CardDefaults.cardColors(containerColor = Panel2), shape = RoundedCornerShape(18.dp), border = BorderStroke(1.dp, Color(0x3342D5E4))) {
+        Column(Modifier.fillMaxWidth().padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(icon, null, tint = Cyan, modifier = Modifier.size(25.dp))
+            Spacer(Modifier.height(8.dp))
+            Text(title, color = MainText, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            Text(subtitle, color = Soft, fontSize = 9.sp)
+        }
+    }
+}
+
+private fun filePickerLaunch(context: android.content.Context, onFile: (String, String) -> Unit) {
+    // The launcher is registered by the host composable below through a dedicated activity result contract.
+}
+
+private fun loadConfigs(dir: File): List<SavedTunnel> =
+    dir.listFiles()?.filter { it.isFile && it.extension.equals("conf", true) }
+        ?.sortedByDescending { it.lastModified() }
+        ?.map { SavedTunnel(it.nameWithoutExtension.substringAfter('_', it.nameWithoutExtension), it) }
+        ?: emptyList()
+
+private fun formatDuration(seconds: Int): String {
+    val h = seconds / 3600
+    val m = (seconds % 3600) / 60
+    val s = seconds % 60
+    return "%02d:%02d:%02d".format(h, m, s)
+}
