@@ -97,14 +97,27 @@ private fun DerhamVpnApp() {
     var activeTunnel by remember { mutableStateOf<AppTunnel?>(null) }
 
     fun saveConfig(name: String, raw: String) {
-        val safeName = name.trim().ifBlank { "WireGuard" }.replace(Regex("[^\\p{L}\\p{N}._ -]"), "_").take(36)
-        val file = File(configDir, "${System.currentTimeMillis()}_${safeName}.conf")
-        file.writeText(raw)
-        saved = loadConfigs(configDir)
-        selected = saved.firstOrNull { it.file.absolutePath == file.absolutePath } ?: saved.firstOrNull()
-        configText = ""
-        status = "کانفیگ ذخیره شد"
-        error = ""
+        try {
+            require(raw.isNotBlank()) { "متن کانفیگ خالی است." }
+            if (!configDir.exists() && !configDir.mkdirs()) {
+                throw IllegalStateException("ساخت پوشه ذخیره‌سازی ناموفق بود.")
+            }
+            val safeName = name.trim().ifBlank { "کانفیگ" }
+                .replace(Regex("[^\\p{L}\\p{N}._ -]"), "_").take(36)
+            val file = File(configDir, "${System.currentTimeMillis()}_${safeName}.conf")
+            file.outputStream().buffered().use { it.write(raw.toByteArray(Charsets.UTF_8)); it.flush() }
+            check(file.exists() && file.length() > 0L) { "فایل ذخیره‌شده خالی است." }
+            val refreshed = loadConfigs(configDir)
+            check(refreshed.any { it.file.absolutePath == file.absolutePath }) { "کانفیگ در فهرست ذخیره‌شده‌ها پیدا نشد." }
+            saved = refreshed
+            selected = refreshed.first { it.file.absolutePath == file.absolutePath }
+            configText = ""
+            status = "کانفیگ با موفقیت ذخیره شد"
+            error = ""
+        } catch (e: Exception) {
+            status = "ذخیره کانفیگ ناموفق بود"
+            error = e.localizedMessage ?: "خطای ناشناخته هنگام ذخیره‌سازی"
+        }
     }
 
     fun startConnection() {
