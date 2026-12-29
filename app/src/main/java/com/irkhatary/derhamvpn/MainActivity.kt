@@ -107,35 +107,52 @@ private fun DerhamVpnApp() {
         error = ""
     }
 
-    val vpnPermission = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == RESULT_OK) {
-            val item = selected
-            if (item != null) {
-                connecting = true
-                status = "در حال راه‌اندازی WireGuard..."
-                scope.launch {
-                    try {
-                        val raw = withContext(Dispatchers.IO) { item.file.readText() }
-                        val parsed = withContext(Dispatchers.IO) { Config.parse(ByteArrayInputStream(raw.toByteArray())) }
-                        val tunnel = AppTunnel(item.name.take(15).ifBlank { "DerhamVPN" })
-                        withContext(Dispatchers.IO) { backend.setState(tunnel, Tunnel.State.UP, parsed) }
-                        activeTunnel = tunnel
-                        isConnected = true
-                        connecting = false
-                        connectedSeconds = 0
-                        status = "اتصال برقرار است"
-                        error = ""
-                    } catch (e: Exception) {
-                        connecting = false
-                        isConnected = false
-                        status = "اتصال ناموفق"
-                        error = e.message ?: "بررسی کانفیگ و اینترنت ناموفق بود"
-                    }
-                }
+    fun startConnection() {
+        val item = selected ?: return
+        connecting = true
+        status = "در حال راه‌اندازی WireGuard..."
+        scope.launch {
+            try {
+                val raw = withContext(Dispatchers.IO) { item.file.readText() }
+                val parsed = withContext(Dispatchers.IO) { Config.parse(ByteArrayInputStream(raw.toByteArray())) }
+                val tunnel = AppTunnel(item.name.take(15).ifBlank { "DerhamVPN" })
+                withContext(Dispatchers.IO) { backend.setState(tunnel, Tunnel.State.UP, parsed) }
+                activeTunnel = tunnel
+                isConnected = true
+                connecting = false
+                connectedSeconds = 0
+                status = "اتصال برقرار است"
+                error = ""
+            } catch (e: Exception) {
+                connecting = false
+                isConnected = false
+                status = "اتصال ناموفق"
+                error = e.message ?: "بررسی کانفیگ و اینترنت ناموفق بود"
             }
-        } else {
+        }
+    }
+
+    val vpnPermission = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == RESULT_OK) startConnection()
+        else {
             connecting = false
             status = "مجوز VPN داده نشد"
+        }
+    }
+
+    val filePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            runCatching {
+                val raw = context.contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }
+                    ?: error("فایل قابل خواندن نیست")
+                Config.parse(ByteArrayInputStream(raw.toByteArray()))
+                var displayName = "WireGuard"
+                context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
+                    val index = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
+                    if (index >= 0 && cursor.moveToFirst()) displayName = cursor.getString(index) ?: displayName
+                }
+                saveConfig(displayName.substringBeforeLast('.', displayName), raw)
+            }.onFailure { error = "فایل کانفیگ معتبر نیست: ${it.message}" }
         }
     }
 
@@ -171,11 +188,7 @@ private fun DerhamVpnApp() {
             return
         }
         val intent = VpnService.prepare(context)
-        if (intent == null) {
-            vpnPermission.launch(Intent())
-        } else {
-            vpnPermission.launch(intent)
-        }
+        if (intent == null) startConnection() else vpnPermission.launch(intent)
     }
 
     MaterialTheme(colorScheme = darkColorScheme(primary = Cyan, background = Night, surface = Panel, onBackground = MainText, onSurface = MainText)) {
@@ -236,11 +249,7 @@ private fun DerhamVpnApp() {
 
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     ActionCard(Modifier.weight(1f), "وارد کردن فایل", "انتخاب فایل .conf", Icons.Default.UploadFile) {
-                        filePickerLaunch(context) { raw, fileName ->
-                            runCatching { Config.parse(ByteArrayInputStream(raw.toByteArray())) }
-                                .onSuccess { saveConfig(fileName.substringBeforeLast('.', fileName), raw) }
-                                .onFailure { error = "فایل کانفیگ معتبر نیست: ${it.message}" }
-                        }
+                        filePicker.launch(arrayOf("text/plain", "application/octet-stream", "*/*"))
                     }
                     ActionCard(Modifier.weight(1f), "Paste کانفیگ", "چسباندن متن", Icons.Default.ContentPaste) {
                         pasteText = clipboard.getText()?.text.orEmpty()
@@ -333,10 +342,6 @@ private fun ActionCard(modifier: Modifier, title: String, subtitle: String, icon
             Text(subtitle, color = Soft, fontSize = 9.sp)
         }
     }
-}
-
-private fun filePickerLaunch(context: android.content.Context, onFile: (String, String) -> Unit) {
-    // The launcher is registered by the host composable below through a dedicated activity result contract.
 }
 
 private fun loadConfigs(dir: File): List<SavedTunnel> =
