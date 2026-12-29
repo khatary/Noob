@@ -36,13 +36,8 @@ jobs:
           gradle-version: '8.9'
       - name: Download IR_Khatary DNS app icon
         run: |
-          mkdir -p app/src/main/res/mipmap-mdpi app/src/main/res/mipmap-hdpi app/src/main/res/mipmap-xhdpi app/src/main/res/mipmap-xxhdpi app/src/main/res/mipmap-xxxhdpi
-          curl -fL https://raw.githubusercontent.com/khatary/DNS/main/ic_launcher.png -o /tmp/derham-icon.png
-          cp /tmp/derham-icon.png app/src/main/res/mipmap-mdpi/ic_launcher.png
-          cp /tmp/derham-icon.png app/src/main/res/mipmap-hdpi/ic_launcher.png
-          cp /tmp/derham-icon.png app/src/main/res/mipmap-xhdpi/ic_launcher.png
-          cp /tmp/derham-icon.png app/src/main/res/mipmap-xxhdpi/ic_launcher.png
-          cp /tmp/derham-icon.png app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          mkdir -p app/src/main/res/drawable-nodpi
+          curl -fL https://raw.githubusercontent.com/khatary/DNS/main/ic_launcher.png -o app/src/main/res/drawable-nodpi/irkhatary_dns_icon.png
       - name: Verify project
         run: |
           test -f app/src/main/AndroidManifest.xml
