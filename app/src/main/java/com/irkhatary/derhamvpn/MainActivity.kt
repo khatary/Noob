@@ -336,7 +336,7 @@ private fun DerhamVpnApp() {
                         placeholder = { Text("لینک یا متن کانفیگ را وارد کن...") },
                         textStyle = LocalTextStyle.current.copy(fontSize = 11.sp, color = MainText)
                     )
-                    Text("WireGuard، VLESS، VMess، Trojan، Shadowsocks، Hysteria2، TUIC، SOCKS و JSON شناسایی می‌شوند.", color = Soft, fontSize = 10.sp)
+                    Text("WireGuard، OpenVPN، VLESS، VMess، Trojan، Shadowsocks، Hysteria2، TUIC، SOCKS و JSON شناسایی می‌شوند.", color = Soft, fontSize = 10.sp)
                 }
             },
             confirmButton = {
