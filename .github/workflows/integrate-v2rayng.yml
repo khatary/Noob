@@ -220,7 +220,7 @@ jobs:
                           }
                           withContext(Dispatchers.IO) { DarhamCoreBridge.start(context) }
                           var running = false
-                          repeat(20) {
+                          for (attempt in 0 until 20) {
                               delay(400)
                               running = runCatching { DarhamCoreBridge.isRunning() }.getOrDefault(false)
                               if (running) break
@@ -250,7 +250,7 @@ jobs:
                           try {
                               withContext(Dispatchers.IO) { DarhamCoreBridge.stop(context) }
                               var stopped = false
-                              repeat(15) {
+                              for (attempt in 0 until 15) {
                                   delay(300)
                                   stopped = !runCatching { DarhamCoreBridge.isRunning() }.getOrDefault(true)
                                   if (stopped) break
