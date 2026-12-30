@@ -223,7 +223,7 @@ jobs:
                           repeat(20) {
                               delay(400)
                               running = runCatching { DarhamCoreBridge.isRunning() }.getOrDefault(false)
-                              if (running) return@repeat
+                              if (running) break
                           }
                           if (!running) throw IllegalStateException("موتور اجرا نشد؛ گزارش خطا را از لاگ برنامه بررسی کن.")
                           isConnected = true
@@ -253,7 +253,7 @@ jobs:
                               repeat(15) {
                                   delay(300)
                                   stopped = !runCatching { DarhamCoreBridge.isRunning() }.getOrDefault(true)
-                                  if (stopped) return@repeat
+                                  if (stopped) break
                               }
                               isConnected = !stopped
                               if (!stopped) throw IllegalStateException("موتور هنوز در حال توقف است.")
