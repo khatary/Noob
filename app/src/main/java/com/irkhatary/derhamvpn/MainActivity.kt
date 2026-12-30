@@ -40,14 +40,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.wireguard.android.backend.GoBackend
-import com.wireguard.android.backend.Tunnel
-import com.wireguard.config.Config
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.ByteArrayInputStream
 import java.io.File
 
 private val Night = Color(0xFF080B14)
@@ -70,15 +66,9 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private class AppTunnel(private val tunnelName: String) : Tunnel {
-    override fun getName(): String = tunnelName
-    override fun onStateChange(newState: Tunnel.State) = Unit
-}
-
 @Composable
 private fun DerhamVpnApp() {
     val context = androidx.compose.ui.platform.LocalContext.current
-    val backend = remember { GoBackend(context.applicationContext) }
     val scope = rememberCoroutineScope()
     val clipboard = LocalClipboardManager.current
     val configDir = remember { File(context.filesDir, "wireguard-configs").apply { mkdirs() } }
@@ -92,7 +82,6 @@ private fun DerhamVpnApp() {
     var status by remember { mutableStateOf("آماده اتصال") }
     var error by remember { mutableStateOf("") }
     var connectedSeconds by remember { mutableIntStateOf(0) }
-    var activeTunnel by remember { mutableStateOf<AppTunnel?>(null) }
 
     fun saveConfig(name: String, raw: String) {
         try {
@@ -121,30 +110,25 @@ private fun DerhamVpnApp() {
     fun startConnection() {
         val item = selected ?: return
         connecting = true
-        status = "در حال راه‌اندازی WireGuard..."
+        status = "در حال راه‌اندازی موتور اتصال..."
         scope.launch {
             try {
                 val raw = withContext(Dispatchers.IO) { item.file.readText() }
-                val detected = withContext(Dispatchers.IO) { ConfigParser.parse(raw) }
-                if (detected.protocol != ConfigProtocol.WIREGUARD) {
-                    throw IllegalStateException(
-                        "${detected.protocol.title} ذخیره شده است، اما موتور اتصال این پروتکل هنوز به برنامه اضافه نشده است."
-                    )
+                val imported = withContext(Dispatchers.IO) { DarhamCoreBridge.importAndSelect(raw) }
+                if (imported <= 0) throw IllegalStateException("موتور v2rayNG نتوانست این کانفیگ را وارد کند.")
+                withContext(Dispatchers.IO) { DarhamCoreBridge.start(context) }
+                var running = false
+                for (attempt in 0 until 20) {
+                    delay(400)
+                    running = runCatching { DarhamCoreBridge.isRunning() }.getOrDefault(false)
+                    if (running) break
                 }
-                val parsed = withContext(Dispatchers.IO) { Config.parse(ByteArrayInputStream(raw.toByteArray())) }
-                val tunnel = AppTunnel(item.name.take(15).ifBlank { "DarhamVPN" })
-                withContext(Dispatchers.IO) { backend.setState(tunnel, Tunnel.State.UP, parsed) }
-                activeTunnel = tunnel
-                isConnected = true
-                connecting = false
-                connectedSeconds = 0
-                status = "اتصال برقرار است"
-                error = ""
+                if (!running) throw IllegalStateException("موتور اجرا نشد؛ گزارش خطا را از لاگ برنامه بررسی کن.")
+                isConnected = true; connecting = false; connectedSeconds = 0
+                status = "اتصال برقرار است"; error = ""
             } catch (e: Exception) {
-                connecting = false
-                isConnected = false
-                status = "اتصال ناموفق"
-                error = e.message ?: "بررسی کانفیگ و اینترنت ناموفق بود"
+                connecting = false; isConnected = false; status = "اتصال ناموفق"
+                error = e.message ?: "راه‌اندازی موتور اتصال ناموفق بود"
             }
         }
     }
@@ -183,27 +167,25 @@ private fun DerhamVpnApp() {
     fun connectOrDisconnect() {
         if (connecting) return
         if (isConnected) {
-            val tunnel = activeTunnel ?: return
-            connecting = true
-            status = "در حال قطع اتصال..."
+            connecting = true; status = "در حال قطع اتصال..."
             scope.launch {
                 try {
-                    withContext(Dispatchers.IO) { backend.setState(tunnel, Tunnel.State.DOWN, null) }
-                    isConnected = false
-                    activeTunnel = null
-                    connectedSeconds = 0
-                    status = "اتصال قطع شد"
-                    error = ""
-                } catch (e: Exception) {
-                    error = e.message ?: "قطع اتصال انجام نشد"
-                } finally { connecting = false }
+                    withContext(Dispatchers.IO) { DarhamCoreBridge.stop(context) }
+                    var stopped = false
+                    for (attempt in 0 until 15) {
+                        delay(300)
+                        stopped = !runCatching { DarhamCoreBridge.isRunning() }.getOrDefault(true)
+                        if (stopped) break
+                    }
+                    isConnected = !stopped
+                    if (!stopped) throw IllegalStateException("موتور هنوز در حال توقف است.")
+                    connectedSeconds = 0; status = "اتصال قطع شد"; error = ""
+                } catch (e: Exception) { error = e.message ?: "قطع اتصال انجام نشد" }
+                finally { connecting = false }
             }
             return
         }
-        if (selected == null) {
-            error = "ابتدا یک کانفیگ وارد یا انتخاب کن."
-            return
-        }
+        if (selected == null) { error = "ابتدا یک کانفیگ وارد یا انتخاب کن."; return }
         val intent = VpnService.prepare(context)
         if (intent == null) startConnection() else vpnPermission.launch(intent)
     }

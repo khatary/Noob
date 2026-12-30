@@ -1,0 +1,13 @@
+*en
+ar
+az
+bn
+bqi-rIR
+fa
+ps
+pt-rBR
+pt-rPT
+ru
+vi
+zh-rCN
+zh-rTW

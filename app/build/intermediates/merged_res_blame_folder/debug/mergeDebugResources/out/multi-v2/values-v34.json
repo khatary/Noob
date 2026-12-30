@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.v2ray.ang.app-mergeDebugResources-63:/values-v34/values-v34.xml",
+            "map": [
+                {
+                    "source": "/home/runner/.gradle/caches/9.9.4/transforms/88cac09f3814378e93cd0c19b1d5ae6d/transformed/material3/res/values-v34/values-v34.xml",
+                    "from": {
+                        "startLines": "2,47",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,4020",
+                        "endLines": "46,91",
+                        "endColumns": "12,12",
+                        "endOffsets": "4015,8006"
+                    }
+                }
+            ]
+        }
+    ]
+}

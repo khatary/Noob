@@ -1,0 +1,1036 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.irkhatary.derhamvpn"
+4    android:versionCode="10000"
+5    android:versionName="100.00" >
+6
+7    <uses-sdk
+7-->INJECTED
+8        android:minSdkVersion="24"
+8-->INJECTED
+9        android:targetSdkVersion="36" />
+9-->INJECTED
+10
+11    <supports-screens
+11-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:6:5-11:40
+12        android:anyDensity="true"
+12-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:7:9-34
+13        android:largeScreens="true"
+13-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:8:9-36
+14        android:normalScreens="true"
+14-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:9:9-37
+15        android:smallScreens="true"
+15-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:10:9-36
+16        android:xlargeScreens="true" />
+16-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:11:9-37
+17
+18    <uses-feature
+18-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:13:5-15:36
+19        android:name="android.hardware.camera"
+19-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:14:9-47
+20        android:required="false" />
+20-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:15:9-33
+21    <uses-feature
+21-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:16:5-18:36
+22        android:name="android.hardware.camera.autofocus"
+22-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:17:9-57
+23        android:required="false" />
+23-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:18:9-33
+24    <uses-feature
+24-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:19:5-21:36
+25        android:name="android.software.leanback"
+25-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:20:9-49
+26        android:required="false" />
+26-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:21:9-33
+27    <uses-feature
+27-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:22:5-24:36
+28        android:name="android.hardware.touchscreen"
+28-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:23:9-52
+29        android:required="false" />
+29-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:24:9-33
+30
+31    <!-- https://developer.android.com/about/versions/11/privacy/package-visibility -->
+32    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+32-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:27:5-29:77
+32-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:28:9-61
+33    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+33-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:30:5-79
+33-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:30:22-76
+34    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+34-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:31:5-79
+34-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:31:22-76
+35    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+35-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:32:5-79
+35-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:32:22-76
+36    <uses-permission android:name="android.permission.INTERNET" />
+36-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:33:5-67
+36-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:33:22-64
+37    <uses-permission android:name="android.permission.CAMERA" />
+37-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:34:5-65
+37-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:34:22-62
+38    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+38-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:35:5-36:51
+38-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:35:22-74
+39    <uses-permission
+39-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:37:5-39:38
+40        android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+40-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:38:9-73
+41        android:minSdkVersion="34" />
+41-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:39:9-35
+42    <!-- <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /> -->
+43    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+43-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:41:5-77
+43-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:41:22-74
+44    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+44-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:42:5-81
+44-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:42:22-78
+45    <uses-permission android:name="android.permission.WAKE_LOCK" />
+45-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:23:5-68
+45-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:23:22-65
+46
+47    <permission
+47-->[androidx.core:core:1.20.0] /home/runner/.gradle/caches/9.9.4/transforms/d5f50fda97e27e2e39755df37d089c80/transformed/core-1.20.0/AndroidManifest.xml:22:5-24:47
+48        android:name="com.irkhatary.derhamvpn.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+48-->[androidx.core:core:1.20.0] /home/runner/.gradle/caches/9.9.4/transforms/d5f50fda97e27e2e39755df37d089c80/transformed/core-1.20.0/AndroidManifest.xml:23:9-81
+49        android:protectionLevel="signature" />
+49-->[androidx.core:core:1.20.0] /home/runner/.gradle/caches/9.9.4/transforms/d5f50fda97e27e2e39755df37d089c80/transformed/core-1.20.0/AndroidManifest.xml:24:9-44
+50
+51    <uses-permission android:name="com.irkhatary.derhamvpn.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+51-->[androidx.core:core:1.20.0] /home/runner/.gradle/caches/9.9.4/transforms/d5f50fda97e27e2e39755df37d089c80/transformed/core-1.20.0/AndroidManifest.xml:26:5-97
+51-->[androidx.core:core:1.20.0] /home/runner/.gradle/caches/9.9.4/transforms/d5f50fda97e27e2e39755df37d089c80/transformed/core-1.20.0/AndroidManifest.xml:26:22-94
+52
+53    <application
+53-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:44:5-438:19
+54        android:name="com.v2ray.ang.AngApplication"
+54-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:45:9-39
+55        android:allowBackup="false"
+55-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:46:9-36
+56        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+56-->[androidx.core:core:1.20.0] /home/runner/.gradle/caches/9.9.4/transforms/d5f50fda97e27e2e39755df37d089c80/transformed/core-1.20.0/AndroidManifest.xml:28:18-86
+57        android:banner="@mipmap/ic_banner"
+57-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:47:9-43
+58        android:debuggable="true"
+59        android:extractNativeLibs="true"
+59-->INJECTED
+60        android:icon="@drawable/darham_vpn_icon"
+60-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:48:9-49
+61        android:label="درهم VPN"
+61-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:49:9-33
+62        android:localeConfig="@xml/_generated_res_locale_config"
+63        android:networkSecurityConfig="@xml/network_security_config"
+63-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:50:9-69
+64        android:supportsRtl="true"
+64-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:51:9-35
+65        android:theme="@style/AppThemeDayNight.NoActionBar"
+65-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:52:9-60
+66        android:usesCleartextTraffic="true" >
+66-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:53:9-44
+67        <activity
+67-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:54:9-59:20
+68            android:name="com.irkhatary.derhamvpn.MainActivity"
+68-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:54:19-70
+69            android:exported="true"
+69-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:54:71-94
+70            android:launchMode="singleTask" >
+70-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:54:95-126
+71            <intent-filter>
+71-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:55:13-58:29
+72                <action android:name="android.intent.action.MAIN" />
+72-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:56:17-69
+72-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:56:25-66
+73
+74                <category android:name="android.intent.category.LAUNCHER" />
+74-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:57:17-77
+74-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:57:27-74
+75            </intent-filter>
+76        </activity>
+77
+78        <service
+78-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:62:9-69:19
+79            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+79-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:63:13-82
+80            android:enabled="false"
+80-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:64:13-36
+81            android:exported="false" >
+81-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:65:13-37
+82            <meta-data
+82-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:66:13-68:40
+83                android:name="autoStoreLocales"
+83-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:67:17-48
+84                android:value="true" />
+84-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:68:17-37
+85        </service>
+86
+87        <activity
+87-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:71:9-82:20
+88            android:name="com.v2ray.ang.ui.mobile.main.MainActivity"
+88-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:72:13-56
+89            android:exported="true"
+89-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:73:13-36
+90            android:launchMode="singleTask" >
+90-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:74:13-44
+91            <intent-filter>
+91-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:75:13-77:29
+92                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
+92-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:76:17-99
+92-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:76:25-96
+93            </intent-filter>
+94
+95            <meta-data
+95-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:79:13-81:53
+96                android:name="android.app.shortcuts"
+96-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:80:17-53
+97                android:resource="@xml/shortcuts" />
+97-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:81:17-50
+98        </activity>
+99        <activity
+99-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:83:9-91:20
+100            android:name="com.v2ray.ang.ui.tv.main.TvMainActivity"
+100-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:84:13-54
+101            android:exported="true"
+101-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:85:13-36
+102            android:launchMode="singleTask" >
+102-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:86:13-44
+103            <intent-filter>
+103-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:87:13-90:29
+104                <action android:name="android.intent.action.MAIN" />
+104-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:56:17-69
+104-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:56:25-66
+105
+106                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+106-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:89:17-86
+106-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:89:27-83
+107            </intent-filter>
+108        </activity>
+109        <activity
+109-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:92:9-95:76
+110            android:name="com.v2ray.ang.ui.tv.server.TvOutboundEditorActivity"
+110-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:93:13-66
+111            android:exported="false"
+111-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:94:13-37
+112            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
+112-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:95:13-73
+113        <activity
+113-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:96:9-99:73
+114            android:name="com.v2ray.ang.ui.mobile.server.ServerVmessActivity"
+114-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:97:13-65
+115            android:exported="false"
+115-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:98:13-37
+116            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+116-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:99:13-70
+117        <activity
+117-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:100:9-103:73
+118            android:name="com.v2ray.ang.ui.mobile.server.ServerVlessActivity"
+118-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:101:13-65
+119            android:exported="false"
+119-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:102:13-37
+120            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+120-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:103:13-70
+121        <activity
+121-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:104:9-107:73
+122            android:name="com.v2ray.ang.ui.mobile.server.ServerShadowsocksActivity"
+122-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:105:13-71
+123            android:exported="false"
+123-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:106:13-37
+124            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+124-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:107:13-70
+125        <activity
+125-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:108:9-111:73
+126            android:name="com.v2ray.ang.ui.mobile.server.ServerSocksActivity"
+126-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:109:13-65
+127            android:exported="false"
+127-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:110:13-37
+128            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+128-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:111:13-70
+129        <activity
+129-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:112:9-115:73
+130            android:name="com.v2ray.ang.ui.mobile.server.ServerHttpActivity"
+130-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:113:13-64
+131            android:exported="false"
+131-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:114:13-37
+132            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+132-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:115:13-70
+133        <activity
+133-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:116:9-119:73
+134            android:name="com.v2ray.ang.ui.mobile.server.ServerTrojanActivity"
+134-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:117:13-66
+135            android:exported="false"
+135-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:118:13-37
+136            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+136-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:119:13-70
+137        <activity
+137-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:120:9-123:73
+138            android:name="com.v2ray.ang.ui.mobile.server.ServerWireguardActivity"
+138-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:121:13-69
+139            android:exported="false"
+139-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:122:13-37
+140            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+140-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:123:13-70
+141        <activity
+141-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:124:9-127:73
+142            android:name="com.v2ray.ang.ui.mobile.server.ServerHysteria2Activity"
+142-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:125:13-69
+143            android:exported="false"
+143-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:126:13-37
+144            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+144-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:127:13-70
+145        <activity
+145-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:128:9-131:73
+146            android:name="com.v2ray.ang.ui.mobile.server.ServerMasqueActivity"
+146-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:129:13-66
+147            android:exported="false"
+147-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:130:13-37
+148            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+148-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:131:13-70
+149        <activity
+149-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:132:9-135:73
+150            android:name="com.v2ray.ang.ui.mobile.server.ServerCustomConfigActivity"
+150-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:133:13-72
+151            android:exported="false"
+151-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:134:13-37
+152            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+152-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:135:13-70
+153        <activity
+153-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:136:9-139:73
+154            android:name="com.v2ray.ang.ui.mobile.server.ServerGroupActivity"
+154-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:137:13-65
+155            android:exported="false"
+155-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:138:13-37
+156            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+156-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:139:13-70
+157        <activity
+157-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:140:9-143:73
+158            android:name="com.v2ray.ang.ui.mobile.server.ServerProxyChainActivity"
+158-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:141:13-70
+159            android:exported="false"
+159-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:142:13-37
+160            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+160-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:143:13-70
+161        <activity
+161-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:144:9-146:40
+162            android:name="com.v2ray.ang.ui.mobile.SettingsActivity"
+162-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:145:13-55
+163            android:exported="false" />
+163-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:146:13-37
+164        <activity
+164-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:148:9-151:58
+165            android:name="com.v2ray.ang.ui.tv.settings.TvSettingsActivity"
+165-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:149:13-62
+166            android:exported="false"
+166-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:150:13-37
+167            android:windowSoftInputMode="adjustResize" />
+167-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:151:13-55
+168        <activity
+168-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:152:9-154:40
+169            android:name="com.v2ray.ang.ui.mobile.PerAppProxyActivity"
+169-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:153:13-58
+170            android:exported="false" />
+170-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:154:13-37
+171        <activity
+171-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:155:9-158:73
+172            android:name="com.v2ray.ang.ui.tv.perappproxy.TvPerAppProxyActivity"
+172-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:156:13-68
+173            android:exported="false"
+173-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:157:13-37
+174            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+174-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:158:13-70
+175        <activity
+175-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:159:9-161:40
+176            android:name="com.v2ray.ang.ui.mobile.AppPickerActivity"
+176-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:160:13-56
+177            android:exported="false" />
+177-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:161:13-37
+178        <activity
+178-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:162:9-165:73
+179            android:name="com.v2ray.ang.ui.tv.apppicker.TvAppPickerActivity"
+179-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:163:13-64
+180            android:exported="false"
+180-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:164:13-37
+181            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+181-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:165:13-70
+182        <activity
+182-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:166:9-168:40
+183            android:name="com.v2ray.ang.ui.mobile.ScannerActivity"
+183-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:167:13-54
+184            android:exported="false" />
+184-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:168:13-37
+185        <activity
+185-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:169:9-171:40
+186            android:name="com.v2ray.ang.ui.tv.scanner.TvScannerActivity"
+186-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:170:13-60
+187            android:exported="false" />
+187-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:171:13-37
+188        <activity
+188-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:172:9-174:40
+189            android:name="com.v2ray.ang.ui.mobile.LogcatActivity"
+189-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:173:13-53
+190            android:exported="false" />
+190-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:174:13-37
+191        <activity
+191-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:175:9-178:40
+192            android:name="com.v2ray.ang.ui.tv.logcat.TvLogcatActivity"
+192-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:176:13-58
+193            android:exported="false"
+193-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:178:13-37
+194            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+194-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:177:13-70
+195        <activity
+195-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:179:9-181:40
+196            android:name="com.v2ray.ang.ui.mobile.RoutingSettingActivity"
+196-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:180:13-61
+197            android:exported="false" />
+197-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:181:13-37
+198        <activity
+198-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:182:9-185:40
+199            android:name="com.v2ray.ang.ui.mobile.RoutingEditActivity"
+199-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:183:13-58
+200            android:exported="false"
+200-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:185:13-37
+201            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+201-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:184:13-70
+202        <activity
+202-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:186:9-188:40
+203            android:name="com.v2ray.ang.ui.tv.routing.TvRoutingSettingActivity"
+203-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:187:13-67
+204            android:exported="false" />
+204-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:188:13-37
+205        <activity
+205-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:189:9-192:73
+206            android:name="com.v2ray.ang.ui.tv.routing.TvRoutingEditActivity"
+206-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:190:13-64
+207            android:exported="false"
+207-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:191:13-37
+208            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+208-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:192:13-70
+209        <activity
+209-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:193:9-195:40
+210            android:name="com.v2ray.ang.ui.mobile.SubSettingActivity"
+210-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:194:13-57
+211            android:exported="false" />
+211-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:195:13-37
+212        <activity
+212-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:196:9-198:40
+213            android:name="com.v2ray.ang.ui.tv.subscription.TvSubSettingActivity"
+213-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:197:13-68
+214            android:exported="false" />
+214-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:198:13-37
+215        <activity
+215-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:199:9-202:40
+216            android:name="com.v2ray.ang.ui.tv.subscription.TvSubEditActivity"
+216-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:200:13-65
+217            android:exported="false"
+217-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:202:13-37
+218            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+218-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:201:13-70
+219        <activity
+219-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:203:9-205:40
+220            android:name="com.v2ray.ang.ui.mobile.UserAssetActivity"
+220-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:204:13-56
+221            android:exported="false" />
+221-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:205:13-37
+222        <activity
+222-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:206:9-208:40
+223            android:name="com.v2ray.ang.ui.tv.assets.TvUserAssetActivity"
+223-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:207:13-61
+224            android:exported="false" />
+224-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:208:13-37
+225        <activity
+225-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:209:9-212:40
+226            android:name="com.v2ray.ang.ui.tv.assets.TvUserAssetUrlActivity"
+226-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:210:13-64
+227            android:exported="false"
+227-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:212:13-37
+228            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+228-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:211:13-70
+229        <activity
+229-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:213:9-216:40
+230            android:name="com.v2ray.ang.ui.mobile.UserAssetUrlActivity"
+230-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:214:13-59
+231            android:exported="false"
+231-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:216:13-37
+232            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+232-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:215:13-70
+233        <activity
+233-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:218:9-221:40
+234            android:name="com.v2ray.ang.ui.mobile.SubEditActivity"
+234-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:219:13-54
+235            android:exported="false"
+235-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:221:13-37
+236            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+236-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:220:13-70
+237        <activity
+237-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:222:9-224:40
+238            android:name="com.v2ray.ang.ui.shortcut.ScScannerActivity"
+238-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:223:13-58
+239            android:exported="false" />
+239-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:224:13-37
+240        <activity
+240-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:225:9-230:79
+241            android:name="com.v2ray.ang.ui.shortcut.ScSwitchActivity"
+241-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:226:13-57
+242            android:excludeFromRecents="true"
+242-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:227:13-46
+243            android:exported="false"
+243-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:228:13-37
+244            android:process=":daemon"
+244-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:229:13-38
+245            android:theme="@style/AppThemeDayNight.NoActionBar.Translucent" />
+245-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:230:13-76
+246        <activity
+246-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:231:9-236:79
+247            android:name="com.v2ray.ang.ui.shortcut.ScStartActivity"
+247-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:232:13-56
+248            android:excludeFromRecents="true"
+248-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:233:13-46
+249            android:exported="false"
+249-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:234:13-37
+250            android:process=":daemon"
+250-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:235:13-38
+251            android:theme="@style/AppThemeDayNight.NoActionBar.Translucent" />
+251-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:236:13-76
+252        <activity
+252-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:237:9-242:79
+253            android:name="com.v2ray.ang.ui.shortcut.ScStopActivity"
+253-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:238:13-55
+254            android:excludeFromRecents="true"
+254-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:239:13-46
+255            android:exported="false"
+255-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:240:13-37
+256            android:process=":daemon"
+256-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:241:13-38
+257            android:theme="@style/AppThemeDayNight.NoActionBar.Translucent" />
+257-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:242:13-76
+258        <activity
+258-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:244:9-262:20
+259            android:name="com.v2ray.ang.ui.UrlSchemeActivity"
+259-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:245:13-49
+260            android:exported="true" >
+260-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:246:13-36
+261            <intent-filter>
+261-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:247:13-251:29
+262                <action android:name="android.intent.action.SEND" />
+262-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:248:17-69
+262-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:248:25-66
+263
+264                <category android:name="android.intent.category.DEFAULT" />
+264-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:249:17-76
+264-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:249:27-73
+265
+266                <data android:mimeType="text/plain" />
+266-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:250:17-55
+266-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:250:23-52
+267            </intent-filter>
+268            <intent-filter>
+268-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:252:13-261:29
+269                <action android:name="android.intent.action.VIEW" />
+269-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:253:17-69
+269-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:253:25-66
+270
+271                <category android:name="android.intent.category.BROWSABLE" />
+271-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:255:17-78
+271-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:255:27-75
+272                <category android:name="android.intent.category.DEFAULT" />
+272-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:249:17-76
+272-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:249:27-73
+273
+274                <data android:scheme="v2rayng" />
+274-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:250:17-55
+274-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:258:23-47
+275                <data android:host="install-config" />
+275-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:250:17-55
+275-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:259:23-52
+276                <data android:host="install-sub" />
+276-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:250:17-55
+276-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:259:23-52
+277            </intent-filter>
+278        </activity>
+279        <activity
+279-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:263:9-265:40
+280            android:name="com.v2ray.ang.ui.mobile.CheckUpdateActivity"
+280-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:264:13-58
+281            android:exported="false" />
+281-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:265:13-37
+282        <activity
+282-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:266:9-268:40
+283            android:name="com.v2ray.ang.ui.tv.updates.TvCheckUpdateActivity"
+283-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:267:13-64
+284            android:exported="false" />
+284-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:268:13-37
+285        <activity
+285-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:269:9-271:40
+286            android:name="com.v2ray.ang.ui.mobile.BackupActivity"
+286-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:270:13-53
+287            android:exported="false" />
+287-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:271:13-37
+288        <activity
+288-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:272:9-275:40
+289            android:name="com.v2ray.ang.ui.tv.backup.TvBackupActivity"
+289-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:273:13-58
+290            android:exported="false"
+290-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:275:13-37
+291            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+291-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:274:13-70
+292        <activity
+292-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:276:9-278:40
+293            android:name="com.v2ray.ang.ui.mobile.AboutActivity"
+293-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:277:13-52
+294            android:exported="false" />
+294-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:278:13-37
+295        <activity
+295-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:279:9-281:40
+296            android:name="com.v2ray.ang.ui.tv.about.TvAboutActivity"
+296-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:280:13-56
+297            android:exported="false" />
+297-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:281:13-37
+298        <activity
+298-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:282:9-284:40
+299            android:name="com.v2ray.ang.ui.TranslatorsActivity"
+299-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:283:13-51
+300            android:exported="false" />
+300-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:284:13-37
+301        <activity
+301-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:285:9-287:40
+302            android:name="com.v2ray.ang.ui.tv.about.TvTranslatorsActivity"
+302-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:286:13-62
+303            android:exported="false" />
+303-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:287:13-37
+304
+305        <service
+305-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:289:9-307:19
+306            android:name="com.v2ray.ang.service.CoreVpnService"
+306-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:290:13-51
+307            android:enabled="true"
+307-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:291:13-35
+308            android:exported="false"
+308-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:292:13-37
+309            android:foregroundServiceType="specialUse"
+309-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:293:13-55
+310            android:label="درهم VPN"
+310-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:294:13-37
+311            android:permission="android.permission.BIND_VPN_SERVICE"
+311-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:295:13-69
+312            android:process=":daemon" >
+312-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:296:13-38
+313            <intent-filter>
+313-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:298:13-300:29
+314                <action android:name="android.net.VpnService" />
+314-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:299:17-65
+314-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:299:25-62
+315            </intent-filter>
+316
+317            <meta-data
+317-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:301:13-303:40
+318                android:name="android.net.VpnService.SUPPORTS_ALWAYS_ON"
+318-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:302:17-73
+319                android:value="true" />
+319-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:303:17-37
+320
+321            <property
+321-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:304:13-306:39
+322                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+322-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:305:17-76
+323                android:value="vpn" />
+323-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:306:17-36
+324        </service>
+325        <service
+325-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:309:9-318:19
+326            android:name="com.v2ray.ang.service.CoreProxyOnlyService"
+326-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:310:13-57
+327            android:exported="false"
+327-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:311:13-37
+328            android:foregroundServiceType="specialUse"
+328-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:312:13-55
+329            android:label="درهم VPN"
+329-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:313:13-37
+330            android:process=":daemon" >
+330-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:314:13-38
+331            <property
+331-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:304:13-306:39
+332                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+332-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:305:17-76
+333                android:value="proxy" />
+333-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:306:17-36
+334        </service>
+335        <service
+335-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:320:9-329:19
+336            android:name="com.v2ray.ang.service.CoreRootService"
+336-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:321:13-52
+337            android:exported="false"
+337-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:322:13-37
+338            android:foregroundServiceType="specialUse"
+338-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:323:13-55
+339            android:label="درهم VPN"
+339-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:324:13-37
+340            android:process=":daemon" >
+340-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:325:13-38
+341            <property
+341-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:304:13-306:39
+342                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+342-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:305:17-76
+343                android:value="proxy" />
+343-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:306:17-36
+344        </service>
+345        <service
+345-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:331:9-339:19
+346            android:name="com.v2ray.ang.service.CoreTestService"
+346-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:332:13-52
+347            android:exported="false"
+347-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:333:13-37
+348            android:foregroundServiceType="specialUse"
+348-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:334:13-55
+349            android:process=":tasks" >
+349-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:335:13-37
+350            <property
+350-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:304:13-306:39
+351                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+351-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:305:17-76
+352                android:value="test" />
+352-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:306:17-36
+353        </service>
+354        <service
+354-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:341:9-349:19
+355            android:name="com.v2ray.ang.service.SubscriptionUpdateService"
+355-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:342:13-62
+356            android:exported="false"
+356-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:343:13-37
+357            android:foregroundServiceType="specialUse"
+357-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:344:13-55
+358            android:process=":tasks" >
+358-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:345:13-37
+359            <property
+359-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:304:13-306:39
+360                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+360-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:305:17-76
+361                android:value="test" />
+361-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:306:17-36
+362        </service>
+363
+364        <receiver
+364-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:351:9-363:20
+365            android:name="com.v2ray.ang.receiver.WidgetProvider"
+365-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:352:13-52
+366            android:exported="true"
+366-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:353:13-36
+367            android:process=":daemon" >
+367-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:354:13-38
+368            <meta-data
+368-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:355:13-357:63
+369                android:name="android.appwidget.provider"
+369-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:356:17-58
+370                android:resource="@xml/app_widget_provider" />
+370-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:357:17-60
+371
+372            <intent-filter>
+372-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:358:13-362:29
+373                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+373-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:359:17-84
+373-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:359:25-81
+374                <action android:name="com.irkhatary.derhamvpn.action.widget.click" />
+374-->INJECTED
+374-->INJECTED
+375                <action android:name="com.irkhatary.derhamvpn.action.activity" />
+375-->INJECTED
+375-->INJECTED
+376            </intent-filter>
+377        </receiver>
+378        <receiver
+378-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:364:9-373:20
+379            android:name="com.v2ray.ang.receiver.BootReceiver"
+379-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:365:13-50
+380            android:exported="true"
+380-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:366:13-36
+381            android:label="BootReceiver" >
+381-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:367:13-41
+382            <intent-filter>
+382-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:368:13-372:29
+383                <action android:name="android.intent.action.BOOT_COMPLETED" />
+383-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:369:17-79
+383-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:369:25-76
+384                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+384-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:370:17-86
+384-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:370:25-83
+385                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+385-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:371:17-84
+385-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:371:25-81
+386            </intent-filter>
+387        </receiver>
+388
+389        <service
+389-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:375:9-389:19
+390            android:name="com.v2ray.ang.service.QSTileService"
+390-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:376:13-50
+391            android:exported="true"
+391-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:377:13-36
+392            android:foregroundServiceType="specialUse"
+392-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:378:13-55
+393            android:icon="@drawable/ic_stat_name"
+393-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:379:13-50
+394            android:label="@string/app_tile_name"
+394-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:380:13-50
+395            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+395-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:381:13-77
+396            android:process=":daemon" >
+396-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:382:13-38
+397            <intent-filter>
+397-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:383:13-385:29
+398                <action android:name="android.service.quicksettings.action.QS_TILE" />
+398-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:384:17-87
+398-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:384:25-84
+399            </intent-filter>
+400
+401            <property
+401-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:304:13-306:39
+402                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+402-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:305:17-76
+403                android:value="tile" />
+403-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:306:17-36
+404        </service>
+405        <!-- =====================Tasker===================== -->
+406        <activity
+406-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:391:9-398:20
+407            android:name="com.v2ray.ang.ui.shortcut.TaskerActivity"
+407-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:392:13-55
+408            android:exported="true"
+408-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:393:13-36
+409            android:icon="@drawable/darham_vpn_icon" >
+409-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:394:13-53
+410            <intent-filter>
+410-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:395:13-397:29
+411                <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
+411-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:396:17-95
+411-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:396:25-92
+412            </intent-filter>
+413        </activity>
+414
+415        <receiver
+415-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:400:9-408:20
+416            android:name="com.v2ray.ang.receiver.TaskerReceiver"
+416-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:401:13-52
+417            android:exported="true"
+417-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:402:13-36
+418            android:process=":daemon" >
+418-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:403:13-38
+419            <intent-filter>
+419-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:405:13-407:29
+420                <action android:name="com.twofortyfouram.locale.intent.action.FIRE_SETTING" />
+420-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:406:17-95
+420-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:406:25-92
+421            </intent-filter>
+422        </receiver>
+423        <!-- =====================Tasker===================== -->
+424        <provider
+424-->INJECTED
+425            android:name="androidx.startup.InitializationProvider"
+425-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:411:13-67
+426            android:authorities="com.irkhatary.derhamvpn.androidx-startup"
+426-->INJECTED
+427            android:exported="false" >
+427-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:413:13-37
+428            <meta-data
+428-->[androidx.emoji2:emoji2:1.7.0] /home/runner/.gradle/caches/9.9.4/transforms/75145e58a897af07edde99328d6cbf87/transformed/emoji2-1.7.0/AndroidManifest.xml:29:13-31:52
+429                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+429-->[androidx.emoji2:emoji2:1.7.0] /home/runner/.gradle/caches/9.9.4/transforms/75145e58a897af07edde99328d6cbf87/transformed/emoji2-1.7.0/AndroidManifest.xml:30:17-75
+430                android:value="androidx.startup" />
+430-->[androidx.emoji2:emoji2:1.7.0] /home/runner/.gradle/caches/9.9.4/transforms/75145e58a897af07edde99328d6cbf87/transformed/emoji2-1.7.0/AndroidManifest.xml:31:17-49
+431            <meta-data
+431-->[androidx.lifecycle:lifecycle-process:2.11.1] /home/runner/.gradle/caches/9.9.4/transforms/b2a01dcfa72671b65687fec663cd9ce4/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:29:13-31:52
+432                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+432-->[androidx.lifecycle:lifecycle-process:2.11.1] /home/runner/.gradle/caches/9.9.4/transforms/b2a01dcfa72671b65687fec663cd9ce4/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:30:17-78
+433                android:value="androidx.startup" />
+433-->[androidx.lifecycle:lifecycle-process:2.11.1] /home/runner/.gradle/caches/9.9.4/transforms/b2a01dcfa72671b65687fec663cd9ce4/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:31:17-49
+434            <meta-data
+434-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/runner/.gradle/caches/9.9.4/transforms/7ec73ebdd8b58183a0cda33dafd92aa4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:29:13-31:52
+435                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+435-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/runner/.gradle/caches/9.9.4/transforms/7ec73ebdd8b58183a0cda33dafd92aa4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:30:17-85
+436                android:value="androidx.startup" />
+436-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/runner/.gradle/caches/9.9.4/transforms/7ec73ebdd8b58183a0cda33dafd92aa4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:31:17-49
+437            <meta-data
+437-->[com.squareup.okhttp3:okhttp-android:5.5.1] /home/runner/.gradle/caches/9.9.4/transforms/0c9d2518237f47c169bf314c2348b548/transformed/okhttp/AndroidManifest.xml:16:13-18:52
+438                android:name="okhttp3.internal.platform.PlatformInitializer"
+438-->[com.squareup.okhttp3:okhttp-android:5.5.1] /home/runner/.gradle/caches/9.9.4/transforms/0c9d2518237f47c169bf314c2348b548/transformed/okhttp/AndroidManifest.xml:17:17-77
+439                android:value="androidx.startup" />
+439-->[com.squareup.okhttp3:okhttp-android:5.5.1] /home/runner/.gradle/caches/9.9.4/transforms/0c9d2518237f47c169bf314c2348b548/transformed/okhttp/AndroidManifest.xml:18:17-49
+440        </provider>
+441
+442        <service
+442-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:423:9-426:37
+443            android:name="androidx.work.multiprocess.RemoteWorkManagerService"
+443-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:424:13-79
+444            android:exported="false"
+444-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:425:13-37
+445            android:process=":bg" />
+445-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:426:13-34
+446
+447        <provider
+447-->INJECTED
+448            android:name="androidx.core.content.FileProvider"
+448-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:429:13-62
+449            android:authorities="com.irkhatary.derhamvpn.cache"
+449-->INJECTED
+450            android:exported="false"
+450-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:431:13-37
+451            android:grantUriPermissions="true" >
+451-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:432:13-47
+452            <meta-data
+452-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:433:13-435:55
+453                android:name="android.support.FILE_PROVIDER_PATHS"
+453-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:434:17-67
+454                android:resource="@xml/cache_paths" />
+454-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:435:17-52
+455        </provider>
+456
+457        <service
+457-->[androidx.camera:camera-camera2:1.6.2] /home/runner/.gradle/caches/9.9.4/transforms/257209f6b46bcd3a85af824b7d189d8f/transformed/camera-camera2-1.6.2/AndroidManifest.xml:24:9-33:19
+458            android:name="androidx.camera.core.impl.MetadataHolderService"
+458-->[androidx.camera:camera-camera2:1.6.2] /home/runner/.gradle/caches/9.9.4/transforms/257209f6b46bcd3a85af824b7d189d8f/transformed/camera-camera2-1.6.2/AndroidManifest.xml:25:13-75
+459            android:enabled="false"
+459-->[androidx.camera:camera-camera2:1.6.2] /home/runner/.gradle/caches/9.9.4/transforms/257209f6b46bcd3a85af824b7d189d8f/transformed/camera-camera2-1.6.2/AndroidManifest.xml:26:13-36
+460            android:exported="false" >
+460-->[androidx.camera:camera-camera2:1.6.2] /home/runner/.gradle/caches/9.9.4/transforms/257209f6b46bcd3a85af824b7d189d8f/transformed/camera-camera2-1.6.2/AndroidManifest.xml:27:13-37
+461            <meta-data
+461-->[androidx.camera:camera-camera2:1.6.2] /home/runner/.gradle/caches/9.9.4/transforms/257209f6b46bcd3a85af824b7d189d8f/transformed/camera-camera2-1.6.2/AndroidManifest.xml:30:13-32:89
+462                android:name="androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER"
+462-->[androidx.camera:camera-camera2:1.6.2] /home/runner/.gradle/caches/9.9.4/transforms/257209f6b46bcd3a85af824b7d189d8f/transformed/camera-camera2-1.6.2/AndroidManifest.xml:31:17-103
+463                android:value="androidx.camera.camera2.Camera2Config$DefaultProvider" />
+463-->[androidx.camera:camera-camera2:1.6.2] /home/runner/.gradle/caches/9.9.4/transforms/257209f6b46bcd3a85af824b7d189d8f/transformed/camera-camera2-1.6.2/AndroidManifest.xml:32:17-86
+464        </service>
+465
+466        <activity
+466-->[androidx.compose.ui:ui-tooling-android:1.13.1] /home/runner/.gradle/caches/9.9.4/transforms/2cfee9c8665c46a1b0c5de78b8a3fdf6/transformed/ui-tooling/AndroidManifest.xml:23:9-25:39
+467            android:name="androidx.compose.ui.tooling.PreviewActivity"
+467-->[androidx.compose.ui:ui-tooling-android:1.13.1] /home/runner/.gradle/caches/9.9.4/transforms/2cfee9c8665c46a1b0c5de78b8a3fdf6/transformed/ui-tooling/AndroidManifest.xml:24:13-71
+468            android:exported="true" />
+468-->[androidx.compose.ui:ui-tooling-android:1.13.1] /home/runner/.gradle/caches/9.9.4/transforms/2cfee9c8665c46a1b0c5de78b8a3fdf6/transformed/ui-tooling/AndroidManifest.xml:25:13-36
+469
+470        <service
+470-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:39:9-45:35
+471            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+471-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:40:13-84
+472            android:directBootAware="false"
+472-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:41:13-44
+473            android:enabled="@bool/enable_system_job_service_default"
+473-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:42:13-70
+474            android:exported="true"
+474-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:43:13-36
+475            android:permission="android.permission.BIND_JOB_SERVICE" />
+475-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:44:13-69
+476        <service
+476-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:46:9-52:35
+477            android:name="androidx.work.impl.foreground.SystemForegroundService"
+477-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:47:13-81
+478            android:directBootAware="false"
+478-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:48:13-44
+479            android:enabled="@bool/enable_system_foreground_service_default"
+479-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:49:13-77
+480            android:exported="false" />
+480-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:50:13-37
+481
+482        <receiver
+482-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:54:9-59:35
+483            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+483-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:55:13-88
+484            android:directBootAware="false"
+484-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:56:13-44
+485            android:enabled="true"
+485-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:57:13-35
+486            android:exported="false" />
+486-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:58:13-37
+487        <receiver
+487-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:60:9-69:20
+488            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+488-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:61:13-88
+489            android:directBootAware="false"
+489-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:62:13-44
+490            android:enabled="false"
+490-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:63:13-36
+491            android:exported="false" >
+491-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:64:13-37
+492            <intent-filter>
+492-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:66:13-68:29
+493                <action android:name="android.intent.action.BOOT_COMPLETED" />
+493-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:369:17-79
+493-->/home/runner/work/Noob/Noob/app/src/main/AndroidManifest.xml:369:25-76
+494            </intent-filter>
+495        </receiver>
+496        <receiver
+496-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:70:9-80:20
+497            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+497-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:71:13-78
+498            android:directBootAware="false"
+498-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:72:13-44
+499            android:enabled="true"
+499-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:73:13-35
+500            android:exported="true"
+500-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:74:13-36
+501            android:permission="android.permission.DUMP" >
+501-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:75:13-57
+502            <intent-filter>
+502-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:77:13-79:29
+503                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
+503-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:78:17-88
+503-->[androidx.work:work-runtime:2.12.0] /home/runner/.gradle/caches/9.9.4/transforms/d0ac080986a93a7eced2e4aacb87cd1e/transformed/work-runtime-2.12.0/AndroidManifest.xml:78:25-85
+504            </intent-filter>
+505        </receiver>
+506
+507        <uses-library
+507-->[androidx.window:window:1.5.0] /home/runner/.gradle/caches/9.9.4/transforms/bedac0cc5068dfd858fd91fd3d8fa11a/transformed/window-1.5.0/AndroidManifest.xml:23:9-25:40
+508            android:name="androidx.window.extensions"
+508-->[androidx.window:window:1.5.0] /home/runner/.gradle/caches/9.9.4/transforms/bedac0cc5068dfd858fd91fd3d8fa11a/transformed/window-1.5.0/AndroidManifest.xml:24:13-54
+509            android:required="false" />
+509-->[androidx.window:window:1.5.0] /home/runner/.gradle/caches/9.9.4/transforms/bedac0cc5068dfd858fd91fd3d8fa11a/transformed/window-1.5.0/AndroidManifest.xml:25:13-37
+510        <uses-library
+510-->[androidx.window:window:1.5.0] /home/runner/.gradle/caches/9.9.4/transforms/bedac0cc5068dfd858fd91fd3d8fa11a/transformed/window-1.5.0/AndroidManifest.xml:26:9-28:40
+511            android:name="androidx.window.sidecar"
+511-->[androidx.window:window:1.5.0] /home/runner/.gradle/caches/9.9.4/transforms/bedac0cc5068dfd858fd91fd3d8fa11a/transformed/window-1.5.0/AndroidManifest.xml:27:13-51
+512            android:required="false" />
+512-->[androidx.window:window:1.5.0] /home/runner/.gradle/caches/9.9.4/transforms/bedac0cc5068dfd858fd91fd3d8fa11a/transformed/window-1.5.0/AndroidManifest.xml:28:13-37
+513
+514        <receiver
+514-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/runner/.gradle/caches/9.9.4/transforms/7ec73ebdd8b58183a0cda33dafd92aa4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:34:9-52:20
+515            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+515-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/runner/.gradle/caches/9.9.4/transforms/7ec73ebdd8b58183a0cda33dafd92aa4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:35:13-76
+516            android:directBootAware="false"
+516-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/runner/.gradle/caches/9.9.4/transforms/7ec73ebdd8b58183a0cda33dafd92aa4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:36:13-44
+517            android:enabled="true"
+517-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/runner/.gradle/caches/9.9.4/transforms/7ec73ebdd8b58183a0cda33dafd92aa4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:37:13-35
+518            android:exported="true"
+518-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/runner/.gradle/caches/9.9.4/transforms/7ec73ebdd8b58183a0cda33dafd92aa4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:38:13-36
+519            android:permission="android.permission.DUMP" >
+519-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/runner/.gradle/caches/9.9.4/transforms/7ec73ebdd8b58183a0cda33dafd92aa4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:39:13-57
+520            <intent-filter>
+520-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/runner/.gradle/caches/9.9.4/transforms/7ec73ebdd8b58183a0cda33dafd92aa4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:40:13-42:29
+521                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+521-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/runner/.gradle/caches/9.9.4/transforms/7ec73ebdd8b58183a0cda33dafd92aa4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:41:17-91
+521-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/runner/.gradle/caches/9.9.4/transforms/7ec73ebdd8b58183a0cda33dafd92aa4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:41:25-88
+522            </intent-filter>
+523            <intent-filter>
+523-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/runner/.gradle/caches/9.9.4/transforms/7ec73ebdd8b58183a0cda33dafd92aa4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:43:13-45:29
+524                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+524-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/runner/.gradle/caches/9.9.4/transforms/7ec73ebdd8b58183a0cda33dafd92aa4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:44:17-85
+524-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/runner/.gradle/caches/9.9.4/transforms/7ec73ebdd8b58183a0cda33dafd92aa4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:44:25-82
+525            </intent-filter>
+526            <intent-filter>
+526-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/runner/.gradle/caches/9.9.4/transforms/7ec73ebdd8b58183a0cda33dafd92aa4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:46:13-48:29
+527                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+527-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/runner/.gradle/caches/9.9.4/transforms/7ec73ebdd8b58183a0cda33dafd92aa4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:47:17-88
+527-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/runner/.gradle/caches/9.9.4/transforms/7ec73ebdd8b58183a0cda33dafd92aa4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:47:25-85
+528            </intent-filter>
+529            <intent-filter>
+529-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/runner/.gradle/caches/9.9.4/transforms/7ec73ebdd8b58183a0cda33dafd92aa4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:49:13-51:29
+530                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+530-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/runner/.gradle/caches/9.9.4/transforms/7ec73ebdd8b58183a0cda33dafd92aa4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:50:17-95
+530-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/runner/.gradle/caches/9.9.4/transforms/7ec73ebdd8b58183a0cda33dafd92aa4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:50:25-92
+531            </intent-filter>
+532        </receiver>
+533
+534        <service
+534-->[androidx.room:room-runtime-android:2.7.0] /home/runner/.gradle/caches/9.9.4/transforms/9d2628e05e77e9840b5a975fed8db16c/transformed/room-runtime-release/AndroidManifest.xml:24:9-28:63
+535            android:name="androidx.room.MultiInstanceInvalidationService"
+535-->[androidx.room:room-runtime-android:2.7.0] /home/runner/.gradle/caches/9.9.4/transforms/9d2628e05e77e9840b5a975fed8db16c/transformed/room-runtime-release/AndroidManifest.xml:25:13-74
+536            android:directBootAware="true"
+536-->[androidx.room:room-runtime-android:2.7.0] /home/runner/.gradle/caches/9.9.4/transforms/9d2628e05e77e9840b5a975fed8db16c/transformed/room-runtime-release/AndroidManifest.xml:26:13-43
+537            android:exported="false" />
+537-->[androidx.room:room-runtime-android:2.7.0] /home/runner/.gradle/caches/9.9.4/transforms/9d2628e05e77e9840b5a975fed8db16c/transformed/room-runtime-release/AndroidManifest.xml:27:13-37
+538    </application>
+539
+540</manifest>

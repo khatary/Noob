@@ -1,0 +1,677 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:android="http://schemas.android.com/apk/res/android" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string-array name="browser_dialer_mode">
+        <item>Desativar</item>
+        <item>OkHttp</item>
+        <item>WebView</item>
+    </string-array>
+    <string-array name="mode_entries">
+        <item>VPN</item>
+        <item>Apenas proxy</item>
+    </string-array>
+    <string-array name="mux_xudp_quic_entries">
+        <item>reject</item>
+        <item>allow</item>
+        <item>skip</item>
+    </string-array>
+    <string-array name="outbound_domain_resolve_method">
+        <item>Não resolver</item>
+        <item>Resolver e adicionar aos hosts DNS</item>
+        <item>Resolver e substituir o domínio</item>
+    </string-array>
+    <string-array name="policy_group_type">
+        <item>Menor latência</item>
+        <item>Menor carga</item>
+        <item>Aleatório</item>
+        <item>Round Robin</item>
+    </string-array>
+    <string-array name="ui_mode_night">
+        <item>Seguir o sistema</item>
+        <item>Claro</item>
+        <item>Escuro</item>
+    </string-array>
+    <string-array name="vpn_bypass_lan">
+        <item>Seguir a configuração</item>
+        <item>Ignorar</item>
+        <item>Não ignorar</item>
+    </string-array>
+    <plurals name="title_update_asset_count">
+        <item quantity="one">%1$d ficheiro de recurso atualizado</item>
+        <item quantity="other">%1$d ficheiros de recurso atualizados</item>
+    </plurals>
+    <plurals name="title_update_config_count">
+        <item quantity="one">%1$d configuração atualizada</item>
+        <item quantity="other">%1$d configurações atualizadas</item>
+    </plurals>
+    <string msgid="5976598919945601918" name="abc_action_bar_home_description">"Navegar para casa"</string>
+    <string msgid="8388173803310557296" name="abc_action_bar_up_description">"Navegar para cima"</string>
+    <string msgid="3937310113216875497" name="abc_action_menu_overflow_description">"Mais opções"</string>
+    <string msgid="4692188335987374352" name="abc_action_mode_done">"Concluído"</string>
+    <string msgid="1189761859438369441" name="abc_activity_chooser_view_see_all">"Ver tudo"</string>
+    <string msgid="2165779757652331008" name="abc_activitychooserview_choose_application">"Escolher uma app"</string>
+    <string msgid="4215997306490295099" name="abc_capital_off">"DESATIVADO"</string>
+    <string msgid="884982626291842264" name="abc_capital_on">"ATIVADO"</string>
+    <string msgid="8833365367933412986" name="abc_menu_alt_shortcut_label">"Alt +"</string>
+    <string msgid="2223301931652355242" name="abc_menu_ctrl_shortcut_label">"Ctrl +"</string>
+    <string msgid="838001238306846836" name="abc_menu_delete_shortcut_label">"eliminar"</string>
+    <string msgid="7986526966204849475" name="abc_menu_enter_shortcut_label">"enter"</string>
+    <string msgid="375214403600139847" name="abc_menu_function_shortcut_label">"Função +"</string>
+    <string msgid="4192209724446364286" name="abc_menu_meta_shortcut_label">"Meta +"</string>
+    <string msgid="4741552369836443843" name="abc_menu_shift_shortcut_label">"Shift +"</string>
+    <string msgid="5473865519181928982" name="abc_menu_space_shortcut_label">"espaço"</string>
+    <string msgid="6180552449598693998" name="abc_menu_sym_shortcut_label">"Sym +"</string>
+    <string msgid="5520303668377388990" name="abc_prepend_shortcut_label">"Menu +"</string>
+    <string msgid="7208076849092622260" name="abc_search_hint">"Pesquisar…"</string>
+    <string msgid="3741173234950517107" name="abc_searchview_description_clear">"Limpar consulta"</string>
+    <string msgid="693312494995508443" name="abc_searchview_description_query">"Consulta de pesquisa"</string>
+    <string msgid="3417662926640357176" name="abc_searchview_description_search">"Pesquisar"</string>
+    <string msgid="1486535517437947103" name="abc_searchview_description_submit">"Enviar consulta"</string>
+    <string msgid="2293578557972875415" name="abc_searchview_description_voice">"Pesquisa por voz"</string>
+    <string msgid="8875138169939072951" name="abc_shareactionprovider_share_with">"Partilhar com"</string>
+    <string msgid="9055268688411532828" name="abc_shareactionprovider_share_with_application">"Partilhar com a app <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
+    <string msgid="1656852541809559762" name="abc_toolbar_collapse_description">"Reduzir"</string>
+    <string name="acc_add">Adicionar configuração</string>
+    <string name="acc_add_asset">Adicionar fonte de recurso</string>
+    <string name="acc_add_member">Adicionar membro à cadeia de proxy</string>
+    <string name="acc_add_rule">Adicionar regra de encaminhamento</string>
+    <string name="acc_add_subscription">Adicionar subscrição</string>
+    <string name="acc_back">Voltar</string>
+    <string name="acc_clear_log">Limpar log</string>
+    <string name="acc_copy_log">Copiar log</string>
+    <string name="acc_delete">Eliminar</string>
+    <string name="acc_download_file">Transferir ficheiros de recurso</string>
+    <string name="acc_edit">Editar</string>
+    <string name="acc_invalid_field_value">Valor inválido</string>
+    <string name="acc_locked">Esta regra é mantida ao importar predefinições</string>
+    <string name="acc_more">Mais opções</string>
+    <string name="acc_open_menu">Abrir menu de navegação</string>
+    <string name="acc_per_app_proxy_information">Informações do proxy por aplicação</string>
+    <string name="acc_qr_code">Código QR</string>
+    <string name="acc_refresh">Atualizar log</string>
+    <string name="acc_remove">Remover membro da cadeia de proxy</string>
+    <string name="acc_save">Guardar</string>
+    <string name="acc_search">Pesquisar</string>
+    <string name="acc_select_image">Selecionar imagem para digitalizar</string>
+    <string name="acc_selected_server">Selecionado</string>
+    <string name="acc_share_log">Partilhar log</string>
+    <string name="acc_share_subscription">Partilhar ligação da subscrição</string>
+    <string name="acc_start">Iniciar serviço</string>
+    <string name="acc_start_scanner">Iniciar leitor de QR</string>
+    <string name="acc_stop">Parar serviço</string>
+    <string name="acc_stop_scanner">Parar leitor de QR</string>
+    <string name="acc_turn_torch_off">Desligar lanterna</string>
+    <string name="acc_turn_torch_on">Ligar lanterna</string>
+    <string name="acc_update_subscriptions">Atualizar subscrições</string>
+    <string name="action_add_subscription">Adicionar subscrição</string>
+    <string name="action_back">Voltar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_clear">Limpar</string>
+    <string name="action_close">Fechar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_exit">Sair</string>
+    <string name="action_info">Informações</string>
+    <string name="action_more">Mais</string>
+    <string name="action_ok">OK</string>
+    <string name="action_select_image">Selecionar imagem</string>
+    <string name="action_share">Partilhar</string>
+    <string name="action_start_scan">Iniciar leitura</string>
+    <string name="action_stop_scan">Parar leitura</string>
+    <string name="action_stop_service">Parar serviço</string>
+    <string name="action_torch">Lanterna</string>
+    <string name="action_update_subscriptions">Atualizar subscrições</string>
+    <string msgid="8719607706653693137" name="androidx_compose_foundation_autofill">"Preenchimento automático"</string>
+    <string msgid="1150566100598813236" name="androidx_compose_ui_autofill">"Preenchimento automático"</string>
+    <string name="app_name" translatable="false">v2rayNG</string>
+    <string name="app_picker_unknown_app">Aplicação desconhecida (UID não reconhecido)</string>
+    <string name="app_tile_first_use">Adicione um perfil na aplicação antes de usar esta funcionalidade.</string>
+    <string name="app_tile_name">Alternar</string>
+    <string name="app_widget_name">Alternar</string>
+    <string name="asset_geo_files_sources">Fonte do ficheiro geo (opcional)</string>
+    <string name="backup_location_local">Local</string>
+    <string name="backup_location_webdav" translatable="false">WebDAV</string>
+    <string msgid="881409763997275156" name="call_notification_answer_action">"Atender"</string>
+    <string msgid="8793775615905189152" name="call_notification_answer_video_action">"Vídeo"</string>
+    <string msgid="3229508546291798546" name="call_notification_decline_action">"Recusar"</string>
+    <string msgid="2659457946726154263" name="call_notification_hang_up_action">"Desligar"</string>
+    <string msgid="6107532579223922871" name="call_notification_incoming_text">"Chamada recebida"</string>
+    <string msgid="8623827134497363134" name="call_notification_ongoing_text">"Chamada em curso"</string>
+    <string msgid="59049573811482460" name="call_notification_screening_text">"A filtrar uma chamada recebida…"</string>
+    <string msgid="406453423630273620" name="close_drawer">"Fechar menu de navegação"</string>
+    <string msgid="7573152094250666567" name="close_sheet">"Fechar folha"</string>
+    <string name="confirm_delete_asset_file">Tem a certeza de que pretende eliminar este ficheiro de recurso?</string>
+    <string name="confirm_delete_asset_source">Tem a certeza de que pretende eliminar esta fonte de recurso?</string>
+    <string name="confirm_delete_duplicate_profiles">Tem a certeza de que pretende eliminar todos os perfis duplicados atualmente apresentados?</string>
+    <string name="confirm_delete_invalid_profiles">Teste primeiro os perfis. Tem a certeza de que pretende eliminar todos os perfis inválidos atualmente apresentados?</string>
+    <string name="confirm_delete_policy_group">Tem a certeza de que pretende eliminar este grupo de políticas?</string>
+    <string name="confirm_delete_profile">Tem a certeza de que pretende eliminar este perfil?</string>
+    <string name="confirm_delete_proxy_chain_member">Tem a certeza de que pretende eliminar este membro da cadeia?</string>
+    <string name="confirm_delete_routing_rule">Tem a certeza de que pretende eliminar esta regra de encaminhamento?</string>
+    <string name="confirm_delete_subscription_group">Tem a certeza de que pretende eliminar este grupo de subscrições?</string>
+    <string name="confirm_delete_visible_profiles">Tem a certeza de que pretende eliminar todos os perfis atualmente apresentados?</string>
+    <string name="connection_connected">Ligado. Toque para verificar a ligação.</string>
+    <string name="connection_connected_tv">Ligado</string>
+    <string name="connection_not_connected">Não ligado</string>
+    <string name="connection_running_task_left">Testes em execução: %s</string>
+    <string name="connection_test_available">Ligação bem-sucedida em %1$s</string>
+    <string name="connection_test_empty_message">nenhum detalhe disponível</string>
+    <string name="connection_test_error">Falha no teste de ligação: %s</string>
+    <string name="connection_test_error_status_code">Código de erro: #%d</string>
+    <string name="connection_test_fail">Internet indisponível</string>
+    <string name="connection_test_pending">Verificar conectividade</string>
+    <string name="connection_test_testing">A testar…</string>
+    <string name="connection_test_testing_count">A testar %d configurações…</string>
+    <string msgid="8038256446254964252" name="default_error_message">"Entrada inválida"</string>
+    <string msgid="6312721426453364202" name="default_popup_window_title">"Janela pop-up"</string>
+    <string msgid="1890207353314751437" name="dropdown_menu">"Menu pendente"</string>
+    <string name="filter_config_all">Todas</string>
+    <string name="import_subscription_failure">Falha ao importar a subscrição</string>
+    <string name="import_subscription_success">Subscrição importada com sucesso</string>
+    <string msgid="6827826412747255547" name="in_progress">"Em curso"</string>
+    <string msgid="7933458017204019916" name="indeterminate">"Parcialmente selecionada"</string>
+    <string name="logcat_clear">Limpar</string>
+    <string name="logcat_copy">Copiar</string>
+    <string name="logcat_share">Partilhar log</string>
+    <string name="logcat_update">Atualizar</string>
+    <string msgid="2988463736136100848" name="m3c_bottom_sheet_collapse_description">"Reduza a secção inferior"</string>
+    <string msgid="1555567894577437024" name="m3c_bottom_sheet_dismiss_description">"Ignore a secção inferior"</string>
+    <string msgid="8403354765404029791" name="m3c_bottom_sheet_drag_handle_description">"Indicador para arrastar"</string>
+    <string msgid="6670819569745899763" name="m3c_bottom_sheet_expand_description">"Expanda a secção inferior"</string>
+    <string msgid="3010635850035863127" name="m3c_bottom_sheet_pane_title">"Secção inferior"</string>
+    <string msgid="3990875819916144919" name="m3c_button_group_more_options">"Mais opções"</string>
+    <string msgid="8166741421776570875" name="m3c_date_input_headline">"Data introduzida"</string>
+    <string msgid="229313757840775812" name="m3c_date_input_headline_description">"Data introduzida: %1$s"</string>
+    <string msgid="6116910750161463197" name="m3c_date_input_invalid_for_pattern">"A data não corresponde ao padrão esperado: %1$s"</string>
+    <string msgid="2521768508935305279" name="m3c_date_input_invalid_not_allowed">"Data não permitida: %1$s"</string>
+    <string msgid="7052898923934555305" name="m3c_date_input_invalid_year_range">"Data fora do intervalo de anos esperado: %1$s – %2$s"</string>
+    <string msgid="2895559812010326913" name="m3c_date_input_label">"Data"</string>
+    <string msgid="1237013946323089826" name="m3c_date_input_no_input_description">"Nenhuma"</string>
+    <string msgid="7306227249789210568" name="m3c_date_input_title">"Selecione uma data"</string>
+    <string msgid="7605002211875882969" name="m3c_date_picker_headline">"Data selecionada"</string>
+    <string msgid="3664277305226978227" name="m3c_date_picker_headline_description">"Seleção atual: %1$s"</string>
+    <string msgid="8436650776581492840" name="m3c_date_picker_navigate_to_year_description">"Navegar para o ano %1$s"</string>
+    <string msgid="5811000998184572395" name="m3c_date_picker_no_selection_description">"Nenhuma"</string>
+    <string msgid="7813882352367152251" name="m3c_date_picker_scroll_to_earlier_years">"Desloque a página para mostrar anos anteriores"</string>
+    <string msgid="5727367015496556177" name="m3c_date_picker_scroll_to_later_years">"Desloque a página para mostrar anos posteriores"</string>
+    <string msgid="1804346892470238807" name="m3c_date_picker_switch_to_calendar_mode">"Mudar para o método de introdução de calendário"</string>
+    <string msgid="6328798869762130418" name="m3c_date_picker_switch_to_day_selection">"Ativar para alterar mês e data"</string>
+    <string msgid="2219746470065162704" name="m3c_date_picker_switch_to_input_mode">"Mudar para o método de introdução de texto"</string>
+    <string msgid="7142101321095356500" name="m3c_date_picker_switch_to_next_month">"Mudar para o mês seguinte"</string>
+    <string msgid="228438865139394590" name="m3c_date_picker_switch_to_previous_month">"Mudar para o mês anterior"</string>
+    <string msgid="1627411828238538995" name="m3c_date_picker_switch_to_year_selection">"Ativar para alterar ano"</string>
+    <string msgid="7430790972741451689" name="m3c_date_picker_title">"Selecione uma data"</string>
+    <string msgid="3199387177749801575" name="m3c_date_picker_today_description">"Hoje"</string>
+    <string msgid="2068382232816991922" name="m3c_date_picker_year_picker_pane_title">"Selecionador de ano visível"</string>
+    <string msgid="3190049423327661366" name="m3c_date_range_input_invalid_range_input">"Entrada do intervalo de datas inválida"</string>
+    <string msgid="3148384720560189467" name="m3c_date_range_input_title">"Introduza as datas"</string>
+    <string msgid="2138321128465719402" name="m3c_date_range_picker_day_in_range">"Dentro do intervalo"</string>
+    <string msgid="4947636797751277713" name="m3c_date_range_picker_end_headline">"Data de fim"</string>
+    <string msgid="602077859540990149" name="m3c_date_range_picker_scroll_to_next_month">"Desloque a página para mostrar o mês seguinte"</string>
+    <string msgid="4592174524846109496" name="m3c_date_range_picker_scroll_to_previous_month">"Desloque a página para mostrar o mês anterior"</string>
+    <string msgid="4665981448952749820" name="m3c_date_range_picker_start_headline">"Data de início"</string>
+    <string msgid="3134165431120340385" name="m3c_date_range_picker_title">"Selecione as datas"</string>
+    <string msgid="7617233117134790350" name="m3c_dialog">"Caixa de diálogo"</string>
+    <string msgid="3177828188723359358" name="m3c_dropdown_menu_collapsed">"Reduzido"</string>
+    <string msgid="2360841780724299882" name="m3c_dropdown_menu_expanded">"Expandido"</string>
+    <string msgid="8687821690726149911" name="m3c_dropdown_menu_toggle">"Ativar/desativar menu pendente"</string>
+    <string msgid="6072492480528318635" name="m3c_floating_toolbar_collapse">"Reduzir barra de ferramentas"</string>
+    <string msgid="6880757017246780255" name="m3c_floating_toolbar_expand">"Expandir barra de ferramentas"</string>
+    <string msgid="5546418917311349543" name="m3c_floating_toolbar_more_options">"Mais opções"</string>
+    <string msgid="6152806324422087846" name="m3c_search_bar_search">"Pesquisar"</string>
+    <string msgid="6152755701819882931" name="m3c_snackbar_dismiss">"Ignorar"</string>
+    <string msgid="3868801555855510515" name="m3c_snackbar_pane_title">"Alerta"</string>
+    <string msgid="7655536806087401899" name="m3c_suggestions_available">"Sugestões abaixo"</string>
+    <string msgid="409352516511718051" name="m3c_time_input_dialog_title">"Introduza uma hora"</string>
+    <string msgid="2786685010796619560" name="m3c_time_picker_am">"AM"</string>
+    <string msgid="7412665527536641863" name="m3c_time_picker_dialog_title">"Selecione uma hora"</string>
+    <string msgid="2349193472625211372" name="m3c_time_picker_hour">"Hora"</string>
+    <string msgid="9179527532316922345" name="m3c_time_picker_hour_24h_suffix">"%1$d horas"</string>
+    <string msgid="1097071570318581307" name="m3c_time_picker_hour_error">"A hora tem de ser 1-12"</string>
+    <string msgid="7720688108712561777" name="m3c_time_picker_hour_error_24h">"A hora tem de ser 0-23"</string>
+    <string msgid="8876759303332837035" name="m3c_time_picker_hour_selection">"Selecionar hora"</string>
+    <string msgid="3458167507790628988" name="m3c_time_picker_hour_suffix">"%1$d h"</string>
+    <string msgid="6973808109666874069" name="m3c_time_picker_hour_text_field">"para hora"</string>
+    <string msgid="4313071914266462005" name="m3c_time_picker_minute">"Minuto"</string>
+    <string msgid="8576727470211431214" name="m3c_time_picker_minute_error">"O minuto tem de ser 0-59"</string>
+    <string msgid="4699133535056739733" name="m3c_time_picker_minute_selection">"Selecionar minutos"</string>
+    <string msgid="5064177921781937179" name="m3c_time_picker_minute_suffix">"%1$d minutos"</string>
+    <string msgid="7661234488295443182" name="m3c_time_picker_minute_text_field">"para minutos"</string>
+    <string msgid="5865171949528594571" name="m3c_time_picker_period_toggle_description">"Selecione AM ou PM"</string>
+    <string msgid="6616362054113087709" name="m3c_time_picker_pm">"PM"</string>
+    <string msgid="4323189593686596153" name="m3c_time_picker_toggle_keyboard">"Mudar para o método de introdução de texto"</string>
+    <string msgid="207258581847097723" name="m3c_time_picker_toggle_scroll">"Mudar para o modo de deslocamento"</string>
+    <string msgid="1380272826693645088" name="m3c_time_picker_toggle_touch">"Mudar para o modo de relógio"</string>
+    <string msgid="2459257441039462682" name="m3c_time_scroll_dialog_title">"Selecione uma hora"</string>
+    <string msgid="1805687647081129904" name="m3c_tooltip_long_press_label">"Mostrar sugestão"</string>
+    <string msgid="5460405025248574620" name="m3c_tooltip_pane_description">"Sugestão"</string>
+    <string msgid="6564222473543418073" name="m3c_wide_navigation_rail_close_rail">"Fechar barra"</string>
+    <string msgid="8350283435461615411" name="m3c_wide_navigation_rail_pane_title">"Barra de navegação"</string>
+    <string name="menu_item_add_asset">Adicionar recurso</string>
+    <string name="menu_item_add_config">Adicionar configuração</string>
+    <string name="menu_item_add_file">Adicionar ficheiros</string>
+    <string name="menu_item_add_url">Adicionar URL</string>
+    <string name="menu_item_del_config">Eliminar configuração</string>
+    <string name="menu_item_download_file">Transferir ficheiros</string>
+    <string name="menu_item_edit_config">Editar configuração</string>
+    <string name="menu_item_export_proxy_app">Exportar para a área de transferência</string>
+    <string name="menu_item_import_config_clipboard">Importar da área de transferência</string>
+    <string name="menu_item_import_config_local">Importar de um ficheiro local</string>
+    <string name="menu_item_import_config_manually_http">Adicionar [HTTP]</string>
+    <string name="menu_item_import_config_manually_hysteria2">Adicionar [Hysteria2]</string>
+    <string name="menu_item_import_config_manually_masque">Adicionar [MASQUE]</string>
+    <string name="menu_item_import_config_manually_socks">Adicionar [SOCKS]</string>
+    <string name="menu_item_import_config_manually_ss">Adicionar [Shadowsocks]</string>
+    <string name="menu_item_import_config_manually_trojan">Adicionar [Trojan]</string>
+    <string name="menu_item_import_config_manually_vless">Adicionar [VLESS]</string>
+    <string name="menu_item_import_config_manually_vmess">Adicionar [VMess]</string>
+    <string name="menu_item_import_config_manually_wireguard">Adicionar [WireGuard]</string>
+    <string name="menu_item_import_config_policy_group">Adicionar [Grupo de políticas]</string>
+    <string name="menu_item_import_config_proxy_chain">Adicionar [Cadeia de proxy]</string>
+    <string name="menu_item_import_config_qrcode">Importar de código QR</string>
+    <string name="menu_item_import_proxy_app">Importar da área de transferência</string>
+    <string name="menu_item_invert_selection">Inverter seleção</string>
+    <string name="menu_item_save_config">Guardar configuração</string>
+    <string name="menu_item_scan_qrcode">Digitalizar código QR</string>
+    <string name="menu_item_search">Pesquisar</string>
+    <string name="menu_item_select_all">Selecionar tudo</string>
+    <string name="menu_item_select_proxy_app">Selecionar automaticamente as aplicações que usam o proxy</string>
+    <string name="message_profile_storage_cleanup">Eliminar os dados de perfil que já não são usados por nenhum grupo? Os perfis selecionados e os dados que não puderem ser classificados com segurança serão mantidos.</string>
+    <string name="migration_fail">Falha na migração de dados!</string>
+    <string name="migration_success">Migração de dados concluída com sucesso!</string>
+    <string name="msg_dialog_progress">A carregar</string>
+    <string name="msg_downloading_content">A transferir conteúdo</string>
+    <string name="msg_enter_keywords">Insira palavras-chave</string>
+    <string name="msg_file_not_found">Ficheiro não encontrado</string>
+    <string name="msg_remark_is_duplicate">Este nome já existe</string>
+    <string name="navigation_drawer_close">Fechar menu de navegação</string>
+    <string name="navigation_drawer_open">Abrir menu de navegação</string>
+    <string msgid="542007171693138492" name="navigation_menu">"Menu de navegação"</string>
+    <string msgid="6610465462668679431" name="not_selected">"Não selecionado"</string>
+    <string name="notification_action_more">Toque para mais</string>
+    <string name="notification_action_stop_v2ray">Parar</string>
+    <string name="notification_channel_connection_checks">Verificações de ligação</string>
+    <string name="notification_channel_service">Serviço do v2rayNG</string>
+    <string name="notification_channel_subscription_updates">Atualizações de subscrições</string>
+    <string name="per_app_proxy_settings">Definições por aplicação</string>
+    <string name="per_app_proxy_settings_enable">Ativar por aplicação</string>
+    <string name="permission_camera">Câmara</string>
+    <string name="permission_local_network">Rede local</string>
+    <string name="permission_notification">Notificação</string>
+    <string name="pinned_ca256_action_fetch">Obter fingerprint do certificado</string>
+    <string name="pull_down_to_refresh">Puxe para baixo para atualizar!</string>
+    <string msgid="5941395253238309765" name="range_end">"Fim do intervalo"</string>
+    <string msgid="7097486360902471446" name="range_start">"Início do intervalo"</string>
+    <string name="routing_preset_china_blacklist">Lista de bloqueio da China</string>
+    <string name="routing_preset_china_whitelist">Lista de permissões da China</string>
+    <string name="routing_preset_global">Global</string>
+    <string name="routing_preset_iran_whitelist">Lista de permissões do Irão</string>
+    <string name="routing_preset_russia_whitelist">Lista de permissões da Rússia</string>
+    <string name="routing_settings_add_rule">Adicionar regra</string>
+    <string name="routing_settings_comma_tip">Separe várias entradas com vírgulas (,).</string>
+    <string name="routing_settings_delete">Limpar</string>
+    <string name="routing_settings_domain" translatable="false">domain</string>
+    <string name="routing_settings_domain_strategy">Estratégia de domínio</string>
+    <string name="routing_settings_enable_rule">Ativar regra</string>
+    <string name="routing_settings_export_rulesets_to_clipboard">Exportar conjunto de regras para a área de transferência</string>
+    <string name="routing_settings_import_predefined_rulesets">Importar conjuntos de regras predefinidos</string>
+    <string name="routing_settings_import_rulesets_from_clipboard">Importar conjunto de regras da área de transferência</string>
+    <string name="routing_settings_import_rulesets_from_qrcode">Importar conjunto de regras de código QR</string>
+    <string name="routing_settings_import_rulesets_tip">Os conjuntos de regras existentes serão eliminados. Continuar?</string>
+    <string name="routing_settings_ip" translatable="false">ip</string>
+    <string name="routing_settings_locked">Bloqueado; mantenha esta regra ao importar predefinições</string>
+    <string name="routing_settings_network" translatable="false">network</string>
+    <string name="routing_settings_outbound_tag" translatable="false">outboundTag</string>
+    <string name="routing_settings_outbound_tag_hint">proxy / direct / block / &lt;%1$s></string>
+    <string name="routing_settings_port" translatable="false">port</string>
+    <string name="routing_settings_process">process (nome do pacote  -  compatível apenas ao usar Xray TUN, routeOnly ativado e Android 10+)</string>
+    <string name="routing_settings_process_select">Selecionar nome do pacote</string>
+    <string name="routing_settings_protocol" translatable="false">protocol</string>
+    <string name="routing_settings_protocol_tip" translatable="false">[http,tls,bittorrent]</string>
+    <string name="routing_settings_rule_title">Definições de regra de encaminhamento</string>
+    <string name="routing_settings_save">Guardar</string>
+    <string name="routing_settings_tips">Uma regra aplica-se apenas quando todas as condições de correspondência configuradas são satisfeitas (E). As regras são verificadas de cima para baixo; a primeira regra correspondente é aplicada.</string>
+    <string name="routing_settings_title">Definições de encaminhamento</string>
+    <string msgid="6264217191555673260" name="search_menu_title">"Pesquisar"</string>
+    <string msgid="6043586758067023" name="selected">"Selecionado"</string>
+    <string name="server_customize_config">Personalizar configuração</string>
+    <string name="server_lab_address">endereço</string>
+    <string name="server_lab_address3">endereço</string>
+    <string name="server_lab_allow_insecure">allowInsecure</string>
+    <string name="server_lab_alterid">alterId</string>
+    <string name="server_lab_bandwidth_down">Largura de banda de descarregamento (unidades suportadas: k/m/g/t)</string>
+    <string name="server_lab_bandwidth_up">Largura de banda de carregamento (unidades suportadas: k/m/g/t)</string>
+    <string name="server_lab_browser_dialer">Ativar Browser Dialer</string>
+    <string name="server_lab_browser_dialer_tip">Suporta apenas saídas xhttp (packet-up) e ws; as definições relacionadas com TLS podem ser ignoradas ou entrar em conflito</string>
+    <string name="server_lab_content">Conteúdo</string>
+    <string name="server_lab_ech_config_list" translatable="false">echConfigList</string>
+    <string name="server_lab_encryption">encriptação</string>
+    <string name="server_lab_final_mask">JSON bruto do finalMask, formato: { FinalMaskObject }</string>
+    <string name="server_lab_flow">flow</string>
+    <string name="server_lab_head_type">tipo de cabeçalho</string>
+    <string name="server_lab_id">id</string>
+    <string name="server_lab_id3">palavra-passe</string>
+    <string name="server_lab_id4">Palavra-passe (opcional)</string>
+    <string name="server_lab_kcp_mtu">MTU do mKCP (opcional, predefinição 1350)</string>
+    <string name="server_lab_kcp_tti">TTI do mKCP (opcional, predefinição 50 ms)</string>
+    <string name="server_lab_local_address">Endereço local (IPv4/IPv6 opcional, separado por vírgulas)</string>
+    <string name="server_lab_local_address_hint">Se estiver vazio, o valor predefinido é %1$s. Os endereços IPv6 só são usados quando o IPv6 está ativado.</string>
+    <string name="server_lab_local_mtu">MTU (opcional, predefinição 1420)</string>
+    <string name="server_lab_masque_warp_private_key">PrivateKey do WARP</string>
+    <string name="server_lab_masque_warp_public_key">PublicKey do WARP</string>
+    <string name="server_lab_masque_warp_settings">WARP</string>
+    <string name="server_lab_max_packet_size">Tamanho máximo do pacote (opcional, predefinição 1200)</string>
+    <string name="server_lab_min_packet_size">Tamanho mínimo do pacote (opcional, predefinição 512)</string>
+    <string name="server_lab_mldsa65_verify" translatable="false">mldsa65Verify</string>
+    <string name="server_lab_mode_type">modo gRPC</string>
+    <string name="server_lab_more_function">Transporte</string>
+    <string name="server_lab_mux_enabled">Ativar Mux</string>
+    <string name="server_lab_mux_max_inner_conns">Ligações TCP (intervalo de -1 a 1024)</string>
+    <string name="server_lab_mux_max_reuse_times">Vezes máximas de reutilização TCP</string>
+    <string name="server_lab_mux_xudp_max_inner_conns">Ligações XUDP (intervalo de -1 a 1024)</string>
+    <string name="server_lab_mux_xudp_max_reuse_times">Vezes máximas de reutilização XUDP</string>
+    <string name="server_lab_mux_xudp_proxy_udp443">Tratamento do QUIC no túnel mux</string>
+    <string name="server_lab_need_inbound">Certifique-se de que a porta de entrada corresponde às definições</string>
+    <string name="server_lab_network">Rede</string>
+    <string name="server_lab_path">caminho</string>
+    <string name="server_lab_path_grpc">serviceName gRPC</string>
+    <string name="server_lab_path_h2">caminho h2</string>
+    <string name="server_lab_path_httpupgrade">caminho httpupgrade</string>
+    <string name="server_lab_path_kcp">seed kcp</string>
+    <string name="server_lab_path_masque">caminho MASQUE</string>
+    <string name="server_lab_path_quic">chave QUIC</string>
+    <string name="server_lab_path_ws">caminho ws</string>
+    <string name="server_lab_path_xhttp">caminho xhttp</string>
+    <string name="server_lab_pinned_ca256">Fingerprint do certificado (SHA-256)</string>
+    <string name="server_lab_port">porta</string>
+    <string name="server_lab_port3">porta</string>
+    <string name="server_lab_port_hop">Salto de porta (substitui a porta)</string>
+    <string name="server_lab_port_hop_interval">Intervalo do salto de porta (segundos)</string>
+    <string name="server_lab_preshared_key">PreSharedKey (opcional)</string>
+    <string name="server_lab_public_key">PublicKey</string>
+    <string name="server_lab_remarks">observações</string>
+    <string name="server_lab_remote_dns">remoteDNS (opcional, IPv4/IPv6 separados por vírgula)</string>
+    <string name="server_lab_remote_dns_hint">Se estiver vazio, o valor predefinido é %1$s. Os endereços IPv6 só são usados quando o IPv6 está ativado.</string>
+    <string name="server_lab_request_host">host</string>
+    <string name="server_lab_request_host6">Host (SNI) (opcional)</string>
+    <string name="server_lab_request_host_grpc">Authority gRPC</string>
+    <string name="server_lab_request_host_h2">host h2</string>
+    <string name="server_lab_request_host_http">host http</string>
+    <string name="server_lab_request_host_httpupgrade">host httpupgrade</string>
+    <string name="server_lab_request_host_masque">host MASQUE</string>
+    <string name="server_lab_request_host_quic">segurança QUIC</string>
+    <string name="server_lab_request_host_ws">host ws</string>
+    <string name="server_lab_request_host_xhttp">host xhttp</string>
+    <string name="server_lab_reserved">Reservado (opcional, separado por vírgulas)</string>
+    <string name="server_lab_secret_key">SecretKey</string>
+    <string name="server_lab_security">segurança</string>
+    <string name="server_lab_security3">segurança</string>
+    <string name="server_lab_security4">Utilizador (opcional)</string>
+    <string name="server_lab_short_id">ShortId</string>
+    <string name="server_lab_sni" translatable="false">SNI</string>
+    <string name="server_lab_spider_x" translatable="false">SpiderX</string>
+    <string name="server_lab_stream_alpn" translatable="false">ALPN</string>
+    <string name="server_lab_stream_fingerprint">Fingerprint</string>
+    <string name="server_lab_stream_security" translatable="false">TLS</string>
+    <string name="server_lab_summary_mux_enabled">Mais rápido, mas pode causar conectividade instável\nPersonalize abaixo a forma de lidar com TCP, UDP e QUIC</string>
+    <string name="server_lab_verify_peer_cert_by_name">Verificar certificado do peer pelo nome</string>
+    <string name="server_lab_xdrive_extra">JSON bruto adicional do xdrive, no formato { XDriveObject } (s3, template, xmux…)</string>
+    <string name="server_lab_xdrive_remote_folder">Pasta remota do xdrive</string>
+    <string name="server_lab_xdrive_secrets">Credenciais do xdrive separadas por vírgulas (Google Drive: ClientID,ClientSecret,RefreshToken; S3: AccessKey,SecretKey[,SessionToken])</string>
+    <string name="server_lab_xdrive_service">Serviço do xdrive</string>
+    <string name="server_lab_xhttp_extra">JSON bruto do XHTTP Extra, formato: { XHTTPObject }</string>
+    <string name="server_lab_xhttp_mode">Modo XHTTP</string>
+    <string name="server_obfs_password">Palavra-passe do obfs</string>
+    <string name="server_obfs_type">Tipo de obfs</string>
+    <string name="server_proxy_chain_member_unselected">Selecione um membro</string>
+    <string name="server_proxy_chain_members">Membros da cadeia de proxy</string>
+    <string name="server_proxy_chain_members_insufficient">Membros insuficientes</string>
+    <string name="server_proxy_chain_members_invalid">Membros da cadeia inválidos: %1$s</string>
+    <string name="server_proxy_chain_members_unselected">Selecione um membro para cada linha da cadeia</string>
+    <string name="server_proxy_chain_pick_members">Toque aqui para escolher um membro</string>
+    <string name="server_test_delay_value">%1$d ms</string>
+    <string name="share_method_clipboard">Copiar ligação do perfil</string>
+    <string name="share_method_full_content">Copiar configuração completa</string>
+    <string name="share_method_qrcode">Código QR</string>
+    <string name="share_subscription_clipboard">Exportar para a área de transferência</string>
+    <string name="share_subscription_qrcode">Código QR</string>
+    <string msgid="2792228137354697160" name="snackbar_pane_title">"Alerta"</string>
+    <string msgid="4139871816613051306" name="state_empty">"Vazio"</string>
+    <string msgid="5834637030682409883" name="state_off">"Desativado"</string>
+    <string msgid="1490883874751719580" name="state_on">"Ativado"</string>
+    <string msgid="6277540029070332960" name="status_bar_notification_info_overflow">"999+"</string>
+    <string name="sub_allow_insecure_url">Permitir endereço HTTP inseguro</string>
+    <string name="sub_auto_update">Ativar atualização automática</string>
+    <string name="sub_info_open_page">Abrir página da subscrição</string>
+    <string name="sub_info_open_support">Abrir ligação de suporte</string>
+    <string name="sub_info_traffic" translatable="false">%1$s / %2$s</string>
+    <string name="sub_info_unlimited">Ilimitado</string>
+    <string name="sub_setting_enable">Ativar atualização</string>
+    <string name="sub_setting_entry_proxy_tip">O proxy selecionado é adicionado antes de cada perfil desta subscrição como o elo de entrada na cadeia de proxy desse perfil.</string>
+    <string name="sub_setting_exit_proxy_tip">O proxy selecionado é adicionado após cada perfil desta subscrição como o elo de saída na cadeia de proxy desse perfil.</string>
+    <string name="sub_setting_filter">Filtro de observações (expressão regular)</string>
+    <string name="sub_setting_next_profile">Proxy de saída</string>
+    <string name="sub_setting_pre_profile">Proxy de entrada</string>
+    <string name="sub_setting_pre_profile_tip">Certifique-se de que as observações da configuração existem e são únicas</string>
+    <string name="sub_setting_remarks">Observações</string>
+    <string name="sub_setting_request_headers">Cabeçalhos do pedido (formato JSON)</string>
+    <string name="sub_setting_url">URL opcional</string>
+    <string name="sub_setting_user_agent" translatable="false">User Agent</string>
+    <string name="subscription_update_progress">A testar %2$s: %1$s</string>
+    <string name="subscription_update_updating">A atualizar subscrição: %1$s</string>
+    <string name="subscription_updater_job_tips">A tarefa será executada em segundo plano e as informações de progresso serão apresentadas na notificação.</string>
+    <string name="summary_dns_parallel_query">Consulta vários servidores DNS em paralelo e usa a resposta mais rápida.</string>
+    <string name="summary_dns_serve_stale">Reduz a espera nas consultas DNS usando respostas expiradas enquanto procura uma resposta atualizada.</string>
+    <string name="summary_pref_append_http_proxy">Permite que navegadores e aplicações compatíveis usem o proxy HTTP diretamente, em vez da interface de rede virtual (Android 10+).</string>
+    <string name="summary_pref_auto_remove_invalid_after_test">As configurações eliminadas não podem ser recuperadas.</string>
+    <string name="summary_pref_auto_sort_after_test">Os resultados do teste podem não ser precisos;</string>
+    <string name="summary_pref_auto_test_after_update_subscription">O teste automático demora bastante tempo.</string>
+    <string name="summary_pref_auto_update_subscription">Atualiza as suas subscrições automaticamente em intervalos definidos em segundo plano. Dependendo do dispositivo, esta funcionalidade pode nem sempre funcionar</string>
+    <string name="summary_pref_confirm_remove">Se a eliminação de uma configuração exige uma segunda confirmação do utilizador</string>
+    <string name="summary_pref_delay_test_url" translatable="false">URL</string>
+    <string name="summary_pref_dns_hosts">domínio:endereço,…</string>
+    <string name="summary_pref_dns_validate_region">Verifica a região dos resultados do DNS local e usa o DNS remoto se a região for diferente.</string>
+    <string name="summary_pref_domestic_dns" translatable="false">DNS</string>
+    <string name="summary_pref_double_column_display">Apresenta a lista de perfis em duas colunas para caber mais conteúdo no ecrã.</string>
+    <string name="summary_pref_dynamic_color">Funciona apenas em dispositivos com Android 12+</string>
+    <string name="summary_pref_dynamic_socks_port">Usa uma porta de proxy local aleatória para cada entrada</string>
+    <string name="summary_pref_enable_local_proxy">Quando desativado, nenhum proxy SOCKS fica disponível, pelo que as atualizações de subscrição e ações semelhantes não podem usar o proxy</string>
+    <string name="summary_pref_fake_dns_enabled">O FakeDNS devolve endereços IP sintéticos para consultas de domínio (mais rápido, mas pode não funcionar com algumas aplicações).</string>
+    <string name="summary_pref_feedback">Sugira melhorias ou relate bugs no GitHub</string>
+    <string name="summary_pref_group_all_display">Combina os perfis de todos os grupos de subscrição num único separador.</string>
+    <string name="summary_pref_ip_api_url" translatable="false">URL</string>
+    <string name="summary_pref_ipv6_enabled">Adiciona endereço e rotas IPv6 à interface da VPN</string>
+    <string name="summary_pref_is_booted">Liga-se automaticamente ao servidor selecionado após o dispositivo iniciar. O Android pode restringir os arranques em segundo plano.</string>
+    <string name="summary_pref_local_dns_enabled">DNS processado pelo módulo de DNS do núcleo (recomendado se precisar de encaminhamento que ignore a LAN e os endereços do continente)</string>
+    <string name="summary_pref_local_dns_port">Porta do DNS local</string>
+    <string name="summary_pref_per_app_proxy">Geral: as aplicações marcadas usam o proxy e as desmarcadas ligam-se diretamente;\nModo de exceção: as aplicações marcadas ligam-se diretamente e as desmarcadas usam o proxy.\nA opção de selecionar automaticamente as aplicações que devem usar o proxy está no menu.</string>
+    <string name="summary_pref_prefer_ipv6">Prefere endereços IPv6 ao resolver nomes de domínio</string>
+    <string name="summary_pref_proxy_sharing_enabled">Outros dispositivos podem ligar-se ao proxy pelo seu endereço IP através do proxy local. Ative apenas em redes fiáveis para evitar ligações não autorizadas</string>
+    <string name="summary_pref_remote_dns" translatable="false">DNS</string>
+    <string name="summary_pref_route_only_enabled">Usa o nome de domínio detetado apenas para encaminhamento e mantém o endereço de destino como o endereço IP.</string>
+    <string name="summary_pref_sniffing_enabled">Deteta os domínios de destino a partir do tráfego (ativado por predefinição).</string>
+    <string name="summary_pref_socks_enable_udp">A autenticação SOCKS5 não é totalmente segura ao usar UDP.</string>
+    <string name="summary_pref_socks_password">Palavra-passe</string>
+    <string name="summary_pref_socks_port">Porta do proxy local</string>
+    <string name="summary_pref_socks_username">Utilizador</string>
+    <string name="summary_pref_speed_enabled">Mostra as velocidades atuais na notificação.\nO ícone indica se o tráfego predominante é via proxy ou direto.</string>
+    <string name="summary_pref_tg_group">Entrar no grupo do Telegram</string>
+    <string name="summary_pref_use_hev_tunnel">Quando ativado, o TUN usará o hev-socks5-tunnel; caso contrário, usará o xray-core.</string>
+    <string name="summary_profile_storage_cleanup">Remover dados de perfil não utilizados</string>
+    <string name="summary_root_lan_sharing">Encaminha o tráfego de dispositivos ligados ao ponto de acesso Wi-Fi e por tethering USB através da VPN.</string>
+    <string name="summary_root_mode_enabled">Usa o acesso root para proxy transparente de baixo nível. O modo root lida com o tráfego de rede diretamente, em vez de usar o serviço de VPN do Android. O modo predefinido, o encaminhamento por aplicação e as definições relacionadas com a VPN não se aplicam enquanto o modo root está ativado.</string>
+    <string name="summary_scan_qrcode">Toque no ecrã para abrir a câmara e digitalizar</string>
+    <string name="summary_system_vpn_settings">Abra as definições de VPN do Android para configurar a VPN sempre ativa, se for compatível com este dispositivo.</string>
+    <string name="switch_bypass_apps_mode">Modo de exceção</string>
+    <string msgid="2561197295334830845" name="switch_role">"Mudar"</string>
+    <string msgid="1672349317127674378" name="tab">"Separador"</string>
+    <string name="tasker_blurb_start">Iniciar %1$s</string>
+    <string name="tasker_blurb_stop">Parar %1$s</string>
+    <string name="tasker_setting_confirm">Confirmar</string>
+    <string name="tasker_start_service">Iniciar serviço</string>
+    <string msgid="5946805113151406391" name="template_percent">"<xliff:g id="PERCENTAGE">%1$d</xliff:g> por cento."</string>
+    <string name="title_about">Sobre</string>
+    <string name="title_advanced">Definições avançadas</string>
+    <string name="title_configuration_backup">Fazer cópia de segurança da configuração</string>
+    <string name="title_configuration_backup_restore">Cópia de segurança &amp; Restauro</string>
+    <string name="title_configuration_restore">Restaurar configuração</string>
+    <string name="title_configuration_share">Partilhar configuração</string>
+    <string name="title_core_loglevel">Nível de log</string>
+    <string name="title_core_settings">Definições do núcleo</string>
+    <string name="title_del_all_config">Eliminar configurações</string>
+    <string name="title_del_config_count">Eliminar %d configurações</string>
+    <string name="title_del_duplicate_config">Eliminar configurações duplicadas</string>
+    <string name="title_del_duplicate_config_count">Eliminar %d configurações duplicadas</string>
+    <string name="title_del_invalid_config">Eliminar configurações inválidas</string>
+    <string name="title_dns_parallel_query">Consultas DNS em paralelo</string>
+    <string name="title_dns_serve_stale">Usar respostas DNS expiradas</string>
+    <string name="title_export_all">Exportar configurações para a área de transferência</string>
+    <string name="title_export_config_count">Exportar %d configurações</string>
+    <string name="title_file_chooser">Selecionar uma configuração</string>
+    <string name="title_filter_config">Filtrar configurações</string>
+    <string name="title_fragment_settings">Definições de Fragment</string>
+    <string name="title_import_config_count">Importar %d configurações</string>
+    <string name="title_language">Idioma</string>
+    <string name="title_locate_selected_config">Localizar configuração selecionada</string>
+    <string name="title_logcat" translatable="false">Logcat</string>
+    <string name="title_mode">Modo</string>
+    <string name="title_mode_help">Clique aqui para mais ajuda</string>
+    <string name="title_mode_settings">Definições de modo</string>
+    <string name="title_mux_settings">Definições de Mux</string>
+    <string name="title_observatory_settings">Definições do Observatory</string>
+    <string name="title_oss_license">Licenças de código aberto</string>
+    <string name="title_outbound_domain_resolve_method">Resolução de domínio de saída</string>
+    <string name="title_ping_all_server">Testar latências TCP (TCPing)</string>
+    <string name="title_policy_group_fallback">Saída de fallback (opcional)</string>
+    <string name="title_policy_group_subscription_filter">Filtro regex de observações</string>
+    <string name="title_policy_group_subscription_id">A partir do grupo de subscrição</string>
+    <string name="title_policy_group_test_outbounds">Testar saídas</string>
+    <string name="title_policy_group_type">Tipo de grupo de políticas</string>
+    <string name="title_pref_append_http_proxy">Adicionar proxy HTTP à VPN</string>
+    <string name="title_pref_auto_remove_invalid_after_test">Eliminar automaticamente as configurações inválidas após o teste</string>
+    <string name="title_pref_auto_sort_after_test">Ordenar automaticamente após o teste</string>
+    <string name="title_pref_auto_test_after_update_subscription">Testar automaticamente após atualizar a subscrição</string>
+    <string name="title_pref_auto_update_interval">Intervalo de atualização automática (minutos; mínimo 15)</string>
+    <string name="title_pref_auto_update_subscription">Atualizar subscrições automaticamente</string>
+    <string name="title_pref_confirm_remove">Confirmação ao eliminar configuração</string>
+    <string name="title_pref_delay_test_url">URL do teste de latência real</string>
+    <string name="title_pref_dns_hosts">Mapeamentos de host DNS (formato: domínio:endereço,…)</string>
+    <string name="title_pref_dns_validate_region">Validar região</string>
+    <string name="title_pref_domestic_dns">DNS direto (opcional)</string>
+    <string name="title_pref_double_column_display">Usar layout de duas colunas</string>
+    <string name="title_pref_dynamic_color">Ativar cor dinâmica</string>
+    <string name="title_pref_dynamic_socks_port">Ativar porta de proxy local dinâmica</string>
+    <string name="title_pref_enable_local_proxy">Ativar proxy local</string>
+    <string name="title_pref_fake_dns_enabled">Ativar FakeDNS</string>
+    <string name="title_pref_feedback">Feedback</string>
+    <string name="title_pref_fragment_enabled">Ativar Fragment</string>
+    <string name="title_pref_fragment_interval">Intervalo do Fragment (mín-máx)</string>
+    <string name="title_pref_fragment_length">Comprimento do Fragment (mín-máx)</string>
+    <string name="title_pref_fragment_maxsplit">Divisão máxima do Fragment</string>
+    <string name="title_pref_fragment_packets">Pacotes do Fragment</string>
+    <string name="title_pref_group_all_display">Mostrar um separador de grupo \"Todos\"</string>
+    <string name="title_pref_hev_tunnel_loglevel">Nível de log do Hev TUN</string>
+    <string name="title_pref_hev_tunnel_rw_timeout">Tempo limite de leitura/escrita do Hev TUN (segundos; predefinições TCP/UDP: 300/60)</string>
+    <string name="title_pref_hysteria_port_hopping_interval">Intervalo de troca de portas (segundos ou mín-máx)</string>
+    <string name="title_pref_ip_api_url">URL do teste de informações da ligação atual</string>
+    <string name="title_pref_ipv6_enabled">Ativar IPv6</string>
+    <string name="title_pref_is_booted">Ligar após iniciar o dispositivo</string>
+    <string name="title_pref_local_dns_enabled">Ativar DNS local</string>
+    <string name="title_pref_local_dns_port">Porta do DNS local</string>
+    <string name="title_pref_observatory_least_load_interval">Intervalo de leastLoad</string>
+    <string name="title_pref_observatory_least_load_method">Método HTTP do leastLoad</string>
+    <string name="title_pref_observatory_least_load_sampling">Amostragem do leastLoad</string>
+    <string name="title_pref_observatory_least_load_timeout">Tempo limite do leastLoad</string>
+    <string name="title_pref_observatory_least_ping_interval">Intervalo de leastPing</string>
+    <string name="title_pref_per_app_proxy">Proxy por aplicação</string>
+    <string name="title_pref_prefer_ipv6">Preferir IPv6</string>
+    <string name="title_pref_promotion">Promoção</string>
+    <string name="title_pref_proxy_sharing_enabled">Permitir ligações da LAN</string>
+    <string name="title_pref_real_ping_concurrency">Testes de latência real simultâneos</string>
+    <string name="title_pref_remote_dns">DNS remoto (UDP/TCP/HTTPS/QUIC, opcional)</string>
+    <string name="title_pref_route_only_enabled">Ativar routeOnly</string>
+    <string name="title_pref_sniffing_enabled">Ativar Sniffing</string>
+    <string name="title_pref_socks_enable_udp" translatable="false">SOCKS5 UDP</string>
+    <string name="title_pref_socks_password">Palavra-passe do proxy local (opcional)</string>
+    <string name="title_pref_socks_port">Porta do proxy local</string>
+    <string name="title_pref_socks_username">Utilizador do proxy local (opcional)</string>
+    <string name="title_pref_speed_enabled">Ativar apresentação de velocidade</string>
+    <string name="title_pref_ui_mode_night">Definições do modo da interface</string>
+    <string name="title_pref_use_hev_tunnel">Usar Hev TUN</string>
+    <string name="title_pref_vpn_bypass_lan">Ignorar LAN no modo VPN</string>
+    <string name="title_pref_vpn_dns">DNS da VPN (apenas IPv4/IPv6)</string>
+    <string name="title_pref_vpn_interface_address">Endereço da interface da VPN</string>
+    <string name="title_pref_vpn_mtu">MTU da VPN (predefinição 1500)</string>
+    <string name="title_privacy_policy">Política de privacidade</string>
+    <string name="title_profile_storage_cleanup">Reparar armazenamento de perfis</string>
+    <string name="title_qr_code">Código QR</string>
+    <string name="title_real_ping_all_server">Testar latências reais</string>
+    <string name="title_root_lan_sharing">Partilhar VPN com a LAN / dispositivos associados (utilizadores root)</string>
+    <string name="title_root_mode_enabled">Ativar modo root (utilizadores root)</string>
+    <string name="title_server">Configuração</string>
+    <string name="title_service_restart">Reiniciar serviço</string>
+    <string name="title_settings">Definições</string>
+    <string name="title_sort_by_test_results">Ordenar por resultados do teste</string>
+    <string name="title_source_code">Código-fonte</string>
+    <string name="title_sub_setting">Subscrições</string>
+    <string name="title_sub_update">Atualizar subscrição</string>
+    <string name="title_sub_update_more">Atualizar subscrição (mais)</string>
+    <string name="title_system_vpn_settings">Definições de VPN do sistema</string>
+    <string name="title_tg_channel">Canal do Telegram</string>
+    <string name="title_translators">Tradutores</string>
+    <string name="title_ui_settings">Definições da interface</string>
+    <string name="title_update_subscription_no_subscription">Nenhuma subscrição</string>
+    <string name="title_update_subscription_result">%1$d configurações atualizadas (%2$d com sucesso, %3$d falharam, %4$d ignoradas)</string>
+    <string name="title_url" translatable="false">URL</string>
+    <string name="title_user_asset_add_url">Adicionar URL do recurso</string>
+    <string name="title_user_asset_setting">Ficheiros de recurso</string>
+    <string name="title_vpn_settings">Definições de VPN</string>
+    <string name="title_webdav_config_setting">Definições do WebDAV</string>
+    <string name="title_webdav_config_setting_unknown">Configure o WebDAV primeiro.</string>
+    <string name="title_webdav_pass">Palavra-passe</string>
+    <string name="title_webdav_remote_path">Diretório remoto (opcional)</string>
+    <string name="title_webdav_url">URL do servidor WebDAV</string>
+    <string name="title_webdav_user">Utilizador</string>
+    <string name="toast_action_not_allowed">Ação não permitida</string>
+    <string name="toast_allow_insecure_deprecated">O nó atual usa uma ligação não encriptada. A sua comunicação pode ser visualizada diretamente por intermediários de rede controlados por governos autoritários.\nPor razões de segurança, estes nós não podem ser ligados pelo núcleo Xray versão 26.2.6+.\nSe for um nó próprio, ative a encriptação de segurança, como TLS, ou fixe o certificado pinnedCA256.\nSe for um nó de um fornecedor, contacte o fornecedor do serviço para concluir a atualização técnica. Se o fornecedor se recusar a cooperar, recomendamos mudar para um fornecedor que dê mais atenção à segurança do utilizador.\nPara mais informações, aceda a https://github.com/2dust/v2rayN/discussions/9460</string>
+    <string name="toast_asset_copy_failed">Falha ao copiar o ficheiro, use o gestor de ficheiros</string>
+    <string name="toast_config_file_invalid">Configuração inválida</string>
+    <string name="toast_decoding_failed">Falha na descodificação</string>
+    <string name="toast_failure">Falha</string>
+    <string name="toast_fetch_cert_sha256_failed">Falha ao obter o fingerprint do certificado</string>
+    <string name="toast_fetch_cert_sha256_success">Fingerprint do certificado obtido com sucesso</string>
+    <string name="toast_incorrect_protocol">Protocolo incorreto</string>
+    <string name="toast_insecure_url_protocol">Não use um URL de subscrição HTTP inseguro</string>
+    <string name="toast_invalid_observatory_duration">Duração inválida. Use um valor como 3m ou 30s.</string>
+    <string name="toast_invalid_observatory_sampling">Amostragem inválida. Use um número positivo.</string>
+    <string name="toast_invalid_update_interval">Intervalo de atualização inválido. O mínimo é 15 minutos.</string>
+    <string name="toast_invalid_url">URL inválido</string>
+    <string name="toast_malformed_json">Configuração inválida.</string>
+    <string name="toast_malformed_json_detail">Configuração inválida: %1$s</string>
+    <string name="toast_none_data">Nenhum dado disponível</string>
+    <string name="toast_none_data_clipboard">Não há dados na área de transferência</string>
+    <string name="toast_permission_denied">Permissão negada</string>
+    <string name="toast_permission_denied_for">Permissão de %1$s negada</string>
+    <string name="toast_permission_denied_notification">Permissão de notificação negada</string>
+    <string name="toast_profile_storage_cleanup">Perfis não utilizados removidos: %1$d</string>
+    <string name="toast_profile_storage_cleanup_skipped">O armazenamento de perfis não pôde ser classificado com segurança. Nada foi removido.</string>
+    <string name="toast_require_file_manager">Instale um gestor de ficheiros.</string>
+    <string name="toast_root_required">O acesso root é necessário para esta funcionalidade</string>
+    <string name="toast_server_not_found_in_group">Servidor selecionado não encontrado no grupo atual</string>
+    <string name="toast_services_failure">Falha ao iniciar o serviço</string>
+    <string name="toast_services_start">A iniciar o serviço</string>
+    <string name="toast_services_stop">A parar o serviço</string>
+    <string name="toast_services_success">Serviço iniciado com sucesso</string>
+    <string name="toast_success">Sucesso</string>
+    <string name="toast_system_vpn_settings_unavailable">As definições de VPN do sistema estão indisponíveis.</string>
+    <string name="toast_tg_app_not_found">Aplicação do Telegram não encontrada</string>
+    <string name="toast_warning_pref_proxysharing_short">Permitir ligações da LAN. Certifique-se de que está numa rede fiável</string>
+    <string msgid="3765533235322692011" name="tooltip_description">"sugestão"</string>
+    <string msgid="3124740595719787496" name="tooltip_label">"mostrar sugestão"</string>
+    <string name="update_already_latest_version">Já está na versão mais recente</string>
+    <string name="update_check_for_update">Verificar atualização</string>
+    <string name="update_check_pre_release">Verificar versões de pré-lançamento</string>
+    <string name="update_checking_for_update">A verificar atualização…</string>
+    <string name="update_new_version_found">Nova versão encontrada: %s</string>
+    <string name="update_now">Atualizar agora</string>
+    <string name="value_unknown">desconhecido</string>
+</resources>
