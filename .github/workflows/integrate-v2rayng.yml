@@ -37,7 +37,7 @@ jobs:
           set +o pipefail
           yes | "$SDKMANAGER" --licenses
           set -o pipefail
-          "$SDKMANAGER" "platform-tools" "platforms;android-37" "build-tools;36.0.0"
+          "$SDKMANAGER" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Merge official v2rayNG engine, services and resources
         shell: bash
@@ -75,6 +75,7 @@ jobs:
           s = s.replace('versionCode = 769', 'versionCode = 10000')
           s = s.replace('versionName = "2.4.9"', 'versionName = "100.00"')
           s = re.sub(r'compileSdk\s*\{\s*version\s*=\s*release\(37\)\s*\{\s*minorApiLevel\s*=\s*1\s*\}\s*\}', 'compileSdk = 36', s)
+          s = s.replace('targetSdk = 37', 'targetSdk = 36')
           
           def remove_block(src, marker):
               start = src.find(marker)
