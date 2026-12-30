@@ -33,7 +33,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: '9.9.4'
       - name: Download official AndroidLibXrayLite
         run: |
           mkdir -p app/libs
