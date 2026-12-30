@@ -30,6 +30,6 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("com.wireguard.android:tunnel:1.0.20260102")
-    implementation("com.github.singbox-libbox:libbox-android:1.14.12")
+    implementation(files("libs/libv2ray.aar"))
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
