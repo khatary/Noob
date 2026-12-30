@@ -1,5 +1,6 @@
 name: Integrate v2rayNG engine into Darham VPN
 # Build against the upstream-required Android API 37.1
+# Re-run integration after verifying the Darham launcher and engine bridge.
 
 on:
   workflow_dispatch:
