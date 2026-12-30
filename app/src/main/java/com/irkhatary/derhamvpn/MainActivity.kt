@@ -268,7 +268,7 @@ private fun DerhamVpnApp() {
                     ActionCard(Modifier.weight(1f), "وارد کردن فایل", "انتخاب فایل .conf", Icons.Default.UploadFile) {
                         filePicker.launch(arrayOf("text/plain", "application/octet-stream", "*/*"))
                     }
-                    ActionCard(Modifier.weight(1f), "Paste کانفیگ", "چسباندن متن", Icons.Default.Info) {
+                    ActionCard(Modifier.weight(1f), "Paste کانفیگ", "چسباندن متن", Icons.Default.Add) {
                         pasteText = clipboard.getText()?.text.orEmpty()
                         showPaste = true
                     }
@@ -278,7 +278,7 @@ private fun DerhamVpnApp() {
                 Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(22.dp), border = BorderStroke(1.dp, Color(0x2234C9DA))) {
                     Column(Modifier.padding(16.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Default.Info, null, tint = Cyan)
+                            Icon(Icons.Default.Add, null, tint = Cyan)
                             Spacer(Modifier.width(8.dp))
                             Text("کانفیگ‌های من", color = MainText, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                             Spacer(Modifier.weight(1f))
