@@ -9,6 +9,7 @@ on:
       - derham-vpn
     paths:
       - '.github/workflows/integrate-v2rayng.yml'
+      - 'app/src/main/java/com/irkhatary/derhamvpn/**'
 
 permissions:
   contents: write
@@ -143,7 +144,6 @@ jobs:
 
           import android.content.Context
           import com.v2ray.ang.AppConfig
-          import com.v2ray.ang.core.CoreServiceManager
           import com.v2ray.ang.core.LauncherManager
           import com.v2ray.ang.handler.AngConfigManager
           import com.v2ray.ang.handler.MmkvManager
@@ -156,96 +156,18 @@ jobs:
                   MmkvManager.setSelectServer(guid)
                   return count
               }
-              fun start(context: Context) { LauncherManager.startService(context) }
-              fun stop(context: Context) { LauncherManager.stopService(context) }
-              fun isRunning(): Boolean = CoreServiceManager.isRunning()
+              fun start(context: Context): Boolean =
+                  LauncherManager.startServiceFromToggle(context.applicationContext)
+              fun stop(context: Context) =
+                  LauncherManager.stopService(context.applicationContext)
           }
           KOTLIN
 
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-          p = Path("app/src/main/java/com/irkhatary/derhamvpn/MainActivity.kt")
-          s = p.read_text()
-          s = re.sub(r'^import com\.wireguard\.[^\n]*\n', '', s, flags=re.M)
-          s = re.sub(r'^import java\.io\.ByteArrayInputStream\n', '', s, flags=re.M)
-          s = re.sub(r'private class AppTunnel\(.*?\n}\n\n(?=@Composable)', '', s, count=1, flags=re.S)
-          s = s.replace('    val backend = remember { GoBackend(context.applicationContext) }\n', '')
-          s = re.sub(r'\s*var activeTunnel by remember \{ mutableStateOf<AppTunnel\?>\(null\) \}', '', s)
-          def replace_function(src, signature, replacement):
-              start = src.find(signature)
-              if start < 0: raise RuntimeError("Function not found: " + signature)
-              brace = src.find("{", start)
-              depth = 0
-              quote = None
-              esc = False
-              for i in range(brace, len(src)):
-                  ch = src[i]
-                  if quote:
-                      if esc: esc = False
-                      elif ch == "\\": esc = True
-                      elif ch == quote: quote = None
-                      continue
-                  if ch in ('"', "'"): quote = ch
-                  elif ch == "{": depth += 1
-                  elif ch == "}":
-                      depth -= 1
-                      if depth == 0: return src[:start] + replacement + src[i+1:]
-              raise RuntimeError("Unclosed function: " + signature)
-          start_fn = '''    fun startConnection() {
-                  val item = selected ?: return
-                  connecting = true
-                  status = "در حال راه‌اندازی موتور اتصال..."
-                  scope.launch {
-                      try {
-                          val raw = withContext(Dispatchers.IO) { item.file.readText() }
-                          val imported = withContext(Dispatchers.IO) { DarhamCoreBridge.importAndSelect(raw) }
-                          if (imported <= 0) throw IllegalStateException("موتور v2rayNG نتوانست این کانفیگ را وارد کند.")
-                          withContext(Dispatchers.IO) { DarhamCoreBridge.start(context) }
-                          var running = false
-                          for (attempt in 0 until 20) {
-                              delay(400)
-                              running = runCatching { DarhamCoreBridge.isRunning() }.getOrDefault(false)
-                              if (running) break
-                          }
-                          if (!running) throw IllegalStateException("موتور اجرا نشد؛ گزارش خطا را از لاگ برنامه بررسی کن.")
-                          isConnected = true; connecting = false; connectedSeconds = 0
-                          status = "اتصال برقرار است"; error = ""
-                      } catch (e: Exception) {
-                          connecting = false; isConnected = false; status = "اتصال ناموفق"
-                          error = e.message ?: "راه‌اندازی موتور اتصال ناموفق بود"
-                      }
-                  }
-              }'''
-          s = replace_function(s, '    fun startConnection() {', start_fn)
-          disconnect_fn = '''    fun connectOrDisconnect() {
-                  if (connecting) return
-                  if (isConnected) {
-                      connecting = true; status = "در حال قطع اتصال..."
-                      scope.launch {
-                          try {
-                              withContext(Dispatchers.IO) { DarhamCoreBridge.stop(context) }
-                              var stopped = false
-                              for (attempt in 0 until 15) {
-                                  delay(300)
-                                  stopped = !runCatching { DarhamCoreBridge.isRunning() }.getOrDefault(true)
-                                  if (stopped) break
-                              }
-                              isConnected = !stopped
-                              if (!stopped) throw IllegalStateException("موتور هنوز در حال توقف است.")
-                              connectedSeconds = 0; status = "اتصال قطع شد"; error = ""
-                          } catch (e: Exception) { error = e.message ?: "قطع اتصال انجام نشد" }
-                          finally { connecting = false }
-                      }
-                      return
-                  }
-                  if (selected == null) { error = "ابتدا یک کانفیگ وارد یا انتخاب کن."; return }
-                  val intent = VpnService.prepare(context)
-                  if (intent == null) startConnection() else vpnPermission.launch(intent)
-              }'''
-          s = replace_function(s, '    fun connectOrDisconnect() {', disconnect_fn)
-          p.write_text(s)
-          PY
+          # MainActivity is the Darham-owned UI and service-broadcast client.
+          # Keep it intact: do not replace its connection flow with direct native
+          # CoreServiceManager calls from the UI process.
+          test -f app/src/main/java/com/irkhatary/derhamvpn/MainActivity.kt
+          ! grep -q 'DarhamCoreBridge.isRunning' app/src/main/java/com/irkhatary/derhamvpn/MainActivity.kt
 
           cp upstream/v2rayNG/LICENSE LICENSE-GPL-3.0-v2rayNG
           cat > V2RAYNG-NOTICES.md <<'EOF'
