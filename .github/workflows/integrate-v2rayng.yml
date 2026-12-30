@@ -33,38 +33,28 @@ jobs:
           set -euo pipefail
           SDKMANAGER="$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}" -type f -name sdkmanager | head -n 1)"
           test -n "$SDKMANAGER"
-          # sdkmanager may close the license input after accepting all licenses;
-          # do not let yes(1)'s expected SIGPIPE fail the workflow.
           set +o pipefail
           yes | "$SDKMANAGER" --licenses
           set -o pipefail
-          "$SDKMANAGER" "platform-tools" "platforms;android-37" "build-tools;37.0.0"
+          "$SDKMANAGER" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Merge official v2rayNG engine, services and resources
         shell: bash
         run: |
           set -euo pipefail
-
           test -f upstream/v2rayNG/app/src/main/AndroidManifest.xml
           test -f upstream/v2rayNG/app/src/main/java/com/v2ray/ang/service/CoreVpnService.kt
           test -f app/src/main/java/com/irkhatary/derhamvpn/MainActivity.kt
 
-          # Bring the complete upstream Android source, native libraries and resources
-          # into the existing Darham application module.
           mkdir -p app/src/main/java/com/v2ray app/src/main/assets app/src/main/res app/libs
           cp -a upstream/v2rayNG/app/src/main/java/com/v2ray/ang app/src/main/java/com/v2ray/
           if [ -d upstream/v2rayNG/app/src/main/res ]; then cp -a upstream/v2rayNG/app/src/main/res/. app/src/main/res/; fi
           if [ -d upstream/v2rayNG/app/src/main/assets ]; then cp -a upstream/v2rayNG/app/src/main/assets/. app/src/main/assets/; fi
           if [ -d upstream/v2rayNG/app/libs ]; then cp -a upstream/v2rayNG/app/libs/. app/libs/; fi
 
-          # The upstream source import excludes the release AAR from its ignored libs folder.
-          # Fetch the official Xray core AAR required by the upstream Gradle dependency.
-          curl --fail --location --retry 3 \
-            https://github.com/2dust/AndroidLibXrayLite/releases/latest/download/libv2ray.aar \
-            --output app/libs/libv2ray.aar
+          curl --fail --location --retry 3 https://github.com/2dust/AndroidLibXrayLite/releases/latest/download/libv2ray.aar --output app/libs/libv2ray.aar
           cp upstream/v2rayNG/app/proguard-rules.pro app/proguard-rules.pro
 
-          # Use the upstream Gradle toolchain and version catalog.
           cp upstream/v2rayNG/settings.gradle.kts settings.gradle.kts
           cp upstream/v2rayNG/build.gradle.kts build.gradle.kts
           cp upstream/v2rayNG/gradle.properties gradle.properties
@@ -74,8 +64,6 @@ jobs:
           cp upstream/v2rayNG/gradlew.bat gradlew.bat
           chmod +x gradlew
 
-          # The upstream app module becomes the Darham app module. Keep its complete
-          # dependency set, source sets, native libraries and Android configuration.
           cp upstream/v2rayNG/app/build.gradle.kts /tmp/upstream-app.gradle.kts
           python3 - <<'PY'
           from pathlib import Path
@@ -85,8 +73,8 @@ jobs:
           s = s.replace('applicationId = "com.v2ray.ang"', 'applicationId = "com.irkhatary.derhamvpn"')
           s = s.replace('versionCode = 769', 'versionCode = 10000')
           s = s.replace('versionName = "2.4.9"', 'versionName = "100.00"')
-          s = s.replace('compileSdk {\n        version = release(37) {\n            minorApiLevel = 1\n        }\n    }', 'compileSdk = 37')
-          # Remove upstream distribution flavors; Darham has one package identity.
+          s = re.sub(r'compileSdk\s*\{\s*version\s*=\s*release\(37\)\s*\{\s*minorApiLevel\s*=\s*1\s*\}\s*\}', 'compileSdk = 36', s)
+          s = s.replace('targetSdk = 37', 'targetSdk = 36')
           def remove_block(src, marker):
               start = src.find(marker)
               if start < 0: return src
@@ -105,18 +93,16 @@ jobs:
                   elif ch == "{": depth += 1
                   elif ch == "}":
                       depth -= 1
-                      if depth == 0:
-                          return src[:start] + src[i+1:]
+                      if depth == 0: return src[:start] + src[i+1:]
               raise RuntimeError("Unclosed block: " + marker)
           s = remove_block(s, "    flavorDimensions.add(")
           s = remove_block(s, "androidComponents {")
-          s = s.replace("import com.android.build.api.variant.BuildConfigField\n", "")
-          s = s.replace("import com.android.build.api.variant.FilterConfiguration\n", "")
+          s = s.replace("import com.android.build.api.variant.BuildConfigField\\n", "")
+          s = s.replace("import com.android.build.api.variant.FilterConfiguration\\n", "")
+          if "compileSdk = 36" not in s: raise RuntimeError("Could not set compileSdk 36")
           p.write_text(s)
           PY
 
-          # Merge the full upstream manifest, retain its Application/service declarations,
-          # and make Darham's existing Compose activity the sole phone launcher.
           cp upstream/v2rayNG/app/src/main/AndroidManifest.xml /tmp/upstream-AndroidManifest.xml
           python3 - <<'PY'
           from pathlib import Path
@@ -125,23 +111,15 @@ jobs:
           s = s.replace('android:icon="@mipmap/ic_launcher"', 'android:icon="@drawable/darham_vpn_icon"')
           s = s.replace('android:label="@string/app_name"', 'android:label="درهم VPN"')
           s = s.replace('android:allowBackup="true"', 'android:allowBackup="false"')
-          # Keep upstream main activity available but remove its launcher intent filter.
-          pattern = r'(<activity\s+android:name="\.ui\.mobile\.main\.MainActivity".*?</activity>)'
+          pattern = r'(<activity\\s+android:name="\\.ui\\.mobile\\.main\\.MainActivity".*?</activity>)'
           m = re.search(pattern, s, flags=re.S)
-          if not m:
-              raise RuntimeError("Could not locate upstream launcher activity")
-          upstream_activity = m.group(1)
-          upstream_activity = re.sub(r'\s*<intent-filter>\s*<action android:name="android.intent.action.MAIN"\s*/>\s*<category android:name="android.intent.category.LAUNCHER"\s*/>\s*</intent-filter>', '', upstream_activity)
+          if not m: raise RuntimeError("Could not locate upstream launcher activity")
+          upstream_activity = re.sub(r'\\s*<intent-filter>\\s*<action android:name="android.intent.action.MAIN"\\s*/>\\s*<category android:name="android.intent.category.LAUNCHER"\\s*/>\\s*</intent-filter>', '', m.group(1))
           s = s[:m.start()] + upstream_activity + s[m.end():]
-          # Add Darham activity with the existing UI as the app launcher.
-          anchor = '<application'
-          app_open = s.find('>', s.find(anchor))
+          app_open = s.find('>', s.find('<application'))
           if app_open < 0: raise RuntimeError("Could not locate application element")
           activity = '''
-                  <activity
-                      android:name="com.irkhatary.derhamvpn.MainActivity"
-                      android:exported="true"
-                      android:launchMode="singleTask">
+                  <activity android:name="com.irkhatary.derhamvpn.MainActivity" android:exported="true" android:launchMode="singleTask">
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />
                           <category android:name="android.intent.category.LAUNCHER" />
@@ -152,8 +130,6 @@ jobs:
           Path("app/src/main/AndroidManifest.xml").write_text(s)
           PY
 
-          # Bridge the existing Darham UI to v2rayNG's real profile parser, MMKV profile
-          # store, foreground VPN service and Xray core lifecycle.
           cat > app/src/main/java/com/irkhatary/derhamvpn/DarhamCoreBridge.kt <<'KOTLIN'
           package com.irkhatary.derhamvpn
 
@@ -166,44 +142,28 @@ jobs:
 
           object DarhamCoreBridge {
               fun importAndSelect(rawConfig: String): Int {
-                  val (count, _) = AngConfigManager.importBatchConfig(
-                      rawConfig,
-                      AppConfig.DEFAULT_SUBSCRIPTION_ID,
-                      true
-                  )
+                  val (count, _) = AngConfigManager.importBatchConfig(rawConfig, AppConfig.DEFAULT_SUBSCRIPTION_ID, true)
                   if (count <= 0) return 0
-                  val guids = MmkvManager.decodeServerList(AppConfig.DEFAULT_SUBSCRIPTION_ID)
-                  val guid = guids.lastOrNull() ?: return 0
+                  val guid = MmkvManager.decodeServerList(AppConfig.DEFAULT_SUBSCRIPTION_ID).lastOrNull() ?: return 0
                   MmkvManager.setSelectServer(guid)
                   return count
               }
-
-              fun start(context: Context) {
-                  LauncherManager.startService(context)
-              }
-
-              fun stop(context: Context) {
-                  LauncherManager.stopService(context)
-              }
-
+              fun start(context: Context) { LauncherManager.startService(context) }
+              fun stop(context: Context) { LauncherManager.stopService(context) }
               fun isRunning(): Boolean = CoreServiceManager.isRunning()
           }
           KOTLIN
 
-          # Replace only the old WireGuard-only connection path. The Darham Compose UI,
-          # visual components, config list and import dialogs remain in place.
           python3 - <<'PY'
           from pathlib import Path
           import re
           p = Path("app/src/main/java/com/irkhatary/derhamvpn/MainActivity.kt")
           s = p.read_text()
-          s = re.sub(r'^import com\.wireguard\.[^\n]*\n', '', s, flags=re.M)
-          s = re.sub(r'^import java\.io\.ByteArrayInputStream\n', '', s, flags=re.M)
-          s = s.replace('import androidx.compose.runtime.*', 'import androidx.compose.runtime.*')
-          s = re.sub(r'private class AppTunnel\(.*?\n}\n\n(?=@Composable)', '', s, count=1, flags=re.S)
-          s = s.replace('    val backend = remember { GoBackend(context.applicationContext) }\n', '')
-          s = re.sub(r'\s*var activeTunnel by remember \{ mutableStateOf<AppTunnel\?>\(null\) \}', '', s)
-
+          s = re.sub(r'^import com\\.wireguard\\.[^\\n]*\\n', '', s, flags=re.M)
+          s = re.sub(r'^import java\\.io\\.ByteArrayInputStream\\n', '', s, flags=re.M)
+          s = re.sub(r'private class AppTunnel\\(.*?\\n}\\n\\n(?=@Composable)', '', s, count=1, flags=re.S)
+          s = s.replace('    val backend = remember { GoBackend(context.applicationContext) }\\n', '')
+          s = re.sub(r'\\s*var activeTunnel by remember \\{ mutableStateOf<AppTunnel\\?>\\(null\\) \\}', '', s)
           def replace_function(src, signature, replacement):
               start = src.find(signature)
               if start < 0: raise RuntimeError("Function not found: " + signature)
@@ -222,10 +182,8 @@ jobs:
                   elif ch == "{": depth += 1
                   elif ch == "}":
                       depth -= 1
-                      if depth == 0:
-                          return src[:start] + replacement + src[i+1:]
+                      if depth == 0: return src[:start] + replacement + src[i+1:]
               raise RuntimeError("Unclosed function: " + signature)
-
           start_fn = '''    fun startConnection() {
                   val item = selected ?: return
                   connecting = true
@@ -233,12 +191,8 @@ jobs:
                   scope.launch {
                       try {
                           val raw = withContext(Dispatchers.IO) { item.file.readText() }
-                          val imported = withContext(Dispatchers.IO) {
-                              DarhamCoreBridge.importAndSelect(raw)
-                          }
-                          if (imported <= 0) {
-                              throw IllegalStateException("موتور v2rayNG نتوانست این کانفیگ را وارد کند.")
-                          }
+                          val imported = withContext(Dispatchers.IO) { DarhamCoreBridge.importAndSelect(raw) }
+                          if (imported <= 0) throw IllegalStateException("موتور v2rayNG نتوانست این کانفیگ را وارد کند.")
                           withContext(Dispatchers.IO) { DarhamCoreBridge.start(context) }
                           var running = false
                           for (attempt in 0 until 20) {
@@ -247,26 +201,19 @@ jobs:
                               if (running) break
                           }
                           if (!running) throw IllegalStateException("موتور اجرا نشد؛ گزارش خطا را از لاگ برنامه بررسی کن.")
-                          isConnected = true
-                          connecting = false
-                          connectedSeconds = 0
-                          status = "اتصال برقرار است"
-                          error = ""
+                          isConnected = true; connecting = false; connectedSeconds = 0
+                          status = "اتصال برقرار است"; error = ""
                       } catch (e: Exception) {
-                          connecting = false
-                          isConnected = false
-                          status = "اتصال ناموفق"
+                          connecting = false; isConnected = false; status = "اتصال ناموفق"
                           error = e.message ?: "راه‌اندازی موتور اتصال ناموفق بود"
                       }
                   }
               }'''
           s = replace_function(s, '    fun startConnection() {', start_fn)
-
           disconnect_fn = '''    fun connectOrDisconnect() {
                   if (connecting) return
                   if (isConnected) {
-                      connecting = true
-                      status = "در حال قطع اتصال..."
+                      connecting = true; status = "در حال قطع اتصال..."
                       scope.launch {
                           try {
                               withContext(Dispatchers.IO) { DarhamCoreBridge.stop(context) }
@@ -278,21 +225,13 @@ jobs:
                               }
                               isConnected = !stopped
                               if (!stopped) throw IllegalStateException("موتور هنوز در حال توقف است.")
-                              connectedSeconds = 0
-                              status = "اتصال قطع شد"
-                              error = ""
-                          } catch (e: Exception) {
-                              error = e.message ?: "قطع اتصال انجام نشد"
-                          } finally {
-                              connecting = false
-                          }
+                              connectedSeconds = 0; status = "اتصال قطع شد"; error = ""
+                          } catch (e: Exception) { error = e.message ?: "قطع اتصال انجام نشد" }
+                          finally { connecting = false }
                       }
                       return
                   }
-                  if (selected == null) {
-                      error = "ابتدا یک کانفیگ وارد یا انتخاب کن."
-                      return
-                  }
+                  if (selected == null) { error = "ابتدا یک کانفیگ وارد یا انتخاب کن."; return }
                   val intent = VpnService.prepare(context)
                   if (intent == null) startConnection() else vpnPermission.launch(intent)
               }'''
@@ -300,10 +239,6 @@ jobs:
           p.write_text(s)
           PY
 
-          # Keep upstream AAR/JAR native engine files in app/libs; the upstream
-          # Gradle file loads them through fileTree above.
-
-          # Preserve Darham icon and include upstream legal attribution in the app.
           cp upstream/v2rayNG/LICENSE LICENSE-GPL-3.0-v2rayNG
           cat > V2RAYNG-NOTICES.md <<'EOF'
           Darham VPN incorporates the v2rayNG Android project and its Xray integration.
