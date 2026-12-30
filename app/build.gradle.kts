@@ -10,6 +10,7 @@ android {
         applicationId = "com.irkhatary.derhamvpn"
         minSdk = 24
         targetSdk = 35
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         versionCode = 10000
         versionName = "100.00"
     }
@@ -29,6 +30,6 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("com.wireguard.android:tunnel:1.0.20260102")
-    // sing-box is not integrated yet; do not package an unused native engine.
+    implementation("com.github.singbox-libbox:libbox-android:1.14.12")
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
