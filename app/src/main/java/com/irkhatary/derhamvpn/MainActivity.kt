@@ -24,7 +24,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.PowerSettingsNew
@@ -270,7 +269,7 @@ private fun DerhamVpnApp() {
                     ActionCard(Modifier.weight(1f), "وارد کردن فایل", "انتخاب فایل .conf", Icons.Default.UploadFile) {
                         filePicker.launch(arrayOf("text/plain", "application/octet-stream", "*/*"))
                     }
-                    ActionCard(Modifier.weight(1f), "Paste کانفیگ", "چسباندن متن", Icons.Default.ContentPaste) {
+                    ActionCard(Modifier.weight(1f), "Paste کانفیگ", "چسباندن متن", Icons.Default.Description) {
                         pasteText = clipboard.getText()?.text.orEmpty()
                         showPaste = true
                     }
