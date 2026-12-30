@@ -1,0 +1,37 @@
+name: Build Darham VPN APK
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "V2rayNG/**"
+      - ".github/workflows/build-darham.yml"
+permissions:
+  contents: read
+  actions: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Install Android SDK 37
+        run: sdkmanager "platforms;android-37" "build-tools;37.0.0" "ndk;30.0.16248370"
+      - name: Build Play Store debug APK
+        working-directory: V2rayNG
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assemblePlaystoreDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Darham-VPN-debug-APK
+          path: V2rayNG/app/build/outputs/apk/playstore/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
