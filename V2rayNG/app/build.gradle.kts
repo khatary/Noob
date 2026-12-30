@@ -1,3 +1,4 @@
+// CI build target: Android SDK 36. Keep this aligned with .github/workflows/build-darham.yml.
 import com.android.build.api.variant.BuildConfigField
 import com.android.build.api.variant.FilterConfiguration
 
