@@ -2,6 +2,11 @@ name: Integrate v2rayNG engine into Darham VPN
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - derham-vpn
+    paths:
+      - '.github/workflows/integrate-v2rayng.yml'
 
 permissions:
   contents: write
@@ -41,6 +46,12 @@ jobs:
           if [ -d upstream/v2rayNG/app/src/main/res ]; then cp -a upstream/v2rayNG/app/src/main/res/. app/src/main/res/; fi
           if [ -d upstream/v2rayNG/app/src/main/assets ]; then cp -a upstream/v2rayNG/app/src/main/assets/. app/src/main/assets/; fi
           if [ -d upstream/v2rayNG/app/libs ]; then cp -a upstream/v2rayNG/app/libs/. app/libs/; fi
+
+          # The upstream source import excludes the release AAR from its ignored libs folder.
+          # Fetch the official Xray core AAR required by the upstream Gradle dependency.
+          curl --fail --location --retry 3 \
+            https://github.com/2dust/AndroidLibXrayLite/releases/latest/download/libv2ray.aar \
+            --output app/libs/libv2ray.aar
           cp upstream/v2rayNG/app/proguard-rules.pro app/proguard-rules.pro
 
           # Use the upstream Gradle toolchain and version catalog.
