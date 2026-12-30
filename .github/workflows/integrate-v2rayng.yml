@@ -279,9 +279,8 @@ jobs:
           p.write_text(s)
           PY
 
-          # The upstream app ships the Xray native library; remove obsolete standalone
-          # AAR/WireGuard dependencies from the old minimal Darham build file.
-          rm -f app/libs/libv2ray.aar
+          # Keep upstream AAR/JAR native engine files in app/libs; the upstream
+          # Gradle file loads them through fileTree above.
 
           # Preserve Darham icon and include upstream legal attribution in the app.
           cp upstream/v2rayNG/LICENSE LICENSE-GPL-3.0-v2rayNG
