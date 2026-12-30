@@ -1,9 +1,12 @@
 package com.irkhatary.derhamvpn
 
 import android.content.Intent
+import android.content.BroadcastReceiver
+import android.content.IntentFilter
 import android.net.VpnService
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.core.content.ContextCompat
 import androidx.activity.compose.setContent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -82,6 +85,24 @@ private fun DerhamVpnApp() {
     var status by remember { mutableStateOf("آماده اتصال") }
     var error by remember { mutableStateOf("") }
     var connectedSeconds by remember { mutableIntStateOf(0) }
+    var serviceEvent by remember { mutableIntStateOf(0) }
+    var serviceEventMessage by remember { mutableStateOf("") }
+
+    DisposableEffect(context) {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(ctx: android.content.Context?, intent: Intent?) {
+                if (intent?.action != com.v2ray.ang.AppConfig.BROADCAST_ACTION_ACTIVITY) return
+                serviceEvent = intent.getIntExtra("key", 0)
+                serviceEventMessage = intent.getSerializableExtra("content")?.toString().orEmpty()
+            }
+        }
+        ContextCompat.registerReceiver(
+            context, receiver,
+            IntentFilter(com.v2ray.ang.AppConfig.BROADCAST_ACTION_ACTIVITY),
+            ContextCompat.RECEIVER_NOT_EXPORTED
+        )
+        onDispose { runCatching { context.unregisterReceiver(receiver) } }
+    }
 
     fun saveConfig(name: String, raw: String) {
         try {
@@ -116,14 +137,21 @@ private fun DerhamVpnApp() {
                 val raw = withContext(Dispatchers.IO) { item.file.readText() }
                 val imported = withContext(Dispatchers.IO) { DarhamCoreBridge.importAndSelect(raw) }
                 if (imported <= 0) throw IllegalStateException("موتور v2rayNG نتوانست این کانفیگ را وارد کند.")
-                withContext(Dispatchers.IO) { DarhamCoreBridge.start(context) }
-                var running = false
-                for (attempt in 0 until 20) {
+                serviceEvent = 0
+                serviceEventMessage = ""
+                val started = withContext(Dispatchers.Main) { DarhamCoreBridge.start(context) }
+                if (!started) throw IllegalStateException("سرویس VPN نتوانست راه‌اندازی شود. مجوز VPN و لاگ برنامه را بررسی کن.")
+                var result = 0
+                for (attempt in 0 until 40) {
                     delay(400)
-                    running = runCatching { DarhamCoreBridge.isRunning() }.getOrDefault(false)
-                    if (running) break
+                    result = serviceEvent
+                    if (result == com.v2ray.ang.AppConfig.MSG_STATE_START_SUCCESS ||
+                        result == com.v2ray.ang.AppConfig.MSG_STATE_START_FAILURE) break
                 }
-                if (!running) throw IllegalStateException("موتور اجرا نشد؛ گزارش خطا را از لاگ برنامه بررسی کن.")
+                if (result != com.v2ray.ang.AppConfig.MSG_STATE_START_SUCCESS) {
+                    val detail = serviceEventMessage.ifBlank { "سرویس پاسخی از موتور دریافت نکرد." }
+                    throw IllegalStateException(detail)
+                }
                 isConnected = true; connecting = false; connectedSeconds = 0
                 status = "اتصال برقرار است"; error = ""
             } catch (e: Exception) {
@@ -170,15 +198,19 @@ private fun DerhamVpnApp() {
             connecting = true; status = "در حال قطع اتصال..."
             scope.launch {
                 try {
-                    withContext(Dispatchers.IO) { DarhamCoreBridge.stop(context) }
-                    var stopped = false
-                    for (attempt in 0 until 15) {
+                    serviceEvent = 0
+                    serviceEventMessage = ""
+                    withContext(Dispatchers.Main) { DarhamCoreBridge.stop(context) }
+                    var result = 0
+                    for (attempt in 0 until 30) {
                         delay(300)
-                        stopped = !runCatching { DarhamCoreBridge.isRunning() }.getOrDefault(true)
-                        if (stopped) break
+                        result = serviceEvent
+                        if (result == com.v2ray.ang.AppConfig.MSG_STATE_STOP_SUCCESS) break
                     }
-                    isConnected = !stopped
-                    if (!stopped) throw IllegalStateException("موتور هنوز در حال توقف است.")
+                    if (result != com.v2ray.ang.AppConfig.MSG_STATE_STOP_SUCCESS) {
+                        throw IllegalStateException(serviceEventMessage.ifBlank { "تأیید قطع اتصال از سرویس دریافت نشد." })
+                    }
+                    isConnected = false
                     connectedSeconds = 0; status = "اتصال قطع شد"; error = ""
                 } catch (e: Exception) { error = e.message ?: "قطع اتصال انجام نشد" }
                 finally { connecting = false }
@@ -296,7 +328,7 @@ private fun DerhamVpnApp() {
                     }
                 }
                 Spacer(Modifier.height(18.dp))
-                Text("اتصال فعال فعلی: WireGuard؛ سایر فرمت‌ها فعلاً قابل ذخیره و شناسایی هستند.", color = Soft, fontSize = 10.sp, textAlign = TextAlign.Center)
+                Text("اتصال از طریق موتور چندپروتکلی دَرهم VPN مدیریت می‌شود.", color = Soft, fontSize = 10.sp, textAlign = TextAlign.Center)
                 Text("کلید خصوصی کانفیگ فقط در حافظه داخلی برنامه نگهداری می‌شود.", color = Soft.copy(alpha = 0.75f), fontSize = 10.sp, textAlign = TextAlign.Center)
                 Spacer(Modifier.height(28.dp))
             }
