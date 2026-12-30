@@ -34,6 +34,13 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Download official AndroidLibXrayLite
+        run: |
+          mkdir -p app/libs
+          curl -fL --retry 3 \
+            https://github.com/2dust/AndroidLibXrayLite/releases/download/v26.12.22/libv2ray.aar \
+            -o app/libs/libv2ray.aar
+          echo "6dd2e2a0d7a07713790b96109020667594db920153c5a0e924a7dbfa166330e0  app/libs/libv2ray.aar" | sha256sum --check
       - name: Download IR_Khatary DNS app icon
         run: |
           mkdir -p app/src/main/res/drawable-nodpi
@@ -42,6 +49,7 @@ jobs:
         run: |
           test -f app/src/main/AndroidManifest.xml
           test -f app/src/main/java/com/irkhatary/derhamvpn/MainActivity.kt
+          test -s app/libs/libv2ray.aar
       - name: Build debug APK
         run: gradle --no-daemon --stacktrace assembleDebug
       - name: Verify APK
