@@ -1,0 +1,44 @@
+name: Import full v2rayNG source
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/import-v2rayng.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  import-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Darham VPN
+        uses: actions/checkout@v4
+        with:
+          ref: derham-vpn
+          fetch-depth: 0
+
+      - name: Download official v2rayNG source
+        run: |
+          git clone --depth 1 https://github.com/2dust/v2rayNG.git /tmp/v2rayNG
+
+      - name: Copy complete upstream project and license
+        run: |
+          rm -rf upstream/v2rayNG
+          mkdir -p upstream/v2rayNG
+          cp -a /tmp/v2rayNG/V2rayNG/. upstream/v2rayNG/
+          cp /tmp/v2rayNG/LICENSE upstream/v2rayNG/LICENSE
+          printf '\nUpstream: https://github.com/2dust/v2rayNG\nImported from branch: master\nImport date: %s\n' "$(date -u +%F)" > upstream/v2rayNG/UPSTREAM-ORIGIN.txt
+
+      - name: Commit imported source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add upstream/v2rayNG
+          if git diff --cached --quiet; then
+            echo "Upstream source is already current."
+            exit 0
+          fi
+          git commit -m "Import complete v2rayNG upstream source"
+          git push origin HEAD:derham-vpn
