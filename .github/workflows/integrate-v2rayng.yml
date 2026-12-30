@@ -58,6 +58,39 @@ jobs:
           curl --fail --location --retry 3 https://github.com/2dust/AndroidLibXrayLite/releases/latest/download/libv2ray.aar --output app/libs/libv2ray.aar
           cp upstream/v2rayNG/app/proguard-rules.pro app/proguard-rules.pro
 
+          # Report VPN interface setup failures back to Darham's UI. Upstream
+          # previously stopped the service silently here, leaving the UI to time out.
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("app/src/main/java/com/v2ray/ang/service/CoreVpnService.kt")
+          s = p.read_text()
+          if "import com.v2ray.ang.helper.MessageHelper" not in s:
+              s = s.replace(
+                  "import com.v2ray.ang.handler.SettingsManager\n",
+                  "import com.v2ray.ang.handler.SettingsManager\nimport com.v2ray.ang.helper.MessageHelper\n"
+              )
+          old = """        if (!setupVpnService()) {
+            unlockStart()
+            // Stop service if setup fails to avoid infinite restart loops (START_STICKY)
+            stopSelf()
+            return START_NOT_STICKY
+        }"""
+          new = """        if (!setupVpnService()) {
+            MessageHelper.sendMsg2UI(
+                this,
+                AppConfig.MSG_STATE_START_FAILURE,
+                "راه‌اندازی تونل VPN ناموفق بود؛ ساخت رابط VPN یا تنظیمات شبکه در سرویس شکست خورد."
+            )
+            unlockStart()
+            // Stop service if setup fails to avoid infinite restart loops (START_STICKY)
+            stopSelf()
+            return START_NOT_STICKY
+        }"""
+          if old not in s:
+              raise SystemExit("Could not locate CoreVpnService setup failure block")
+          p.write_text(s.replace(old, new, 1))
+          PY
+
           cp upstream/v2rayNG/settings.gradle.kts settings.gradle.kts
           cp upstream/v2rayNG/build.gradle.kts build.gradle.kts
           cp upstream/v2rayNG/gradle.properties gradle.properties
