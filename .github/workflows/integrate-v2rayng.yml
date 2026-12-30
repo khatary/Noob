@@ -103,6 +103,11 @@ jobs:
           s = s.replace("import com.android.build.api.variant.BuildConfigField\n", "")
           s = s.replace("import com.android.build.api.variant.FilterConfiguration\n", "")
           if "compileSdk" not in s: raise RuntimeError("Upstream compileSdk configuration is missing")
+          # Darham and the existing Noob module use extended Material icons.
+          if "androidx.compose.material:material-icons-extended" not in s:
+              marker = "dependencies {\n"
+              if marker not in s: raise RuntimeError("Could not locate dependencies block for Compose icons")
+              s = s.replace(marker, marker + '    implementation("androidx.compose.material:material-icons-extended")\n', 1)
           p.write_text(s)
           PY
 
